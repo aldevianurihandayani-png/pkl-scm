@@ -21,5 +21,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Seeder data awal layanan SCM
+        $this->call([
+            ServiceSeeder::class,
+        ]);
     }
 }

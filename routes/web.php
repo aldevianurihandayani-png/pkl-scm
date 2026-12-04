@@ -1,7 +1,215 @@
 <?php
 
+use App\Models\CompanyProfile;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\AdminManagementController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\CompanyProfileController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\AdminNotificationController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\BusinessUnitController;
+use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\ServiceRequestController;
+
+
+// ==========================================
+// WEBSITE PUBLIK SCM
+// ==========================================
 
 Route::get('/', function () {
-    return view('welcome');
+    $businessUnits = \App\Models\BusinessUnit::where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->get();
+
+    $testimonials = \App\Models\Testimonial::where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->get();
+
+    return view('beranda', compact('businessUnits', 'testimonials'));
+})->name('beranda');
+
+Route::get('/portofolio', function () {
+    $portfolios = \App\Models\Portfolio::where('is_active', true)
+        ->latest()
+        ->get();
+
+    return view('portofolio', compact('portfolios'));
+})->name('portofolio');
+
+Route::get('/tentang-kami', function () {
+    $companyProfile = CompanyProfile::first();
+
+    return view('tentang', compact('companyProfile'));
+})->name('tentang');
+
+// Menyimpan pesan konsultasi dari halaman publik
+Route::post('/konsultasi', [ContactMessageController::class, 'store'])
+    ->name('contact-messages.store');
+
+
+// ==========================================
+// ADMIN PANEL SCM
+// ==========================================
+
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    // Halaman login
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    // Proses login
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.submit');
+
+    // Halaman yang membutuhkan login
+    Route::middleware('auth')->group(function () {
+
+        // Dashboard Super Admin
+        Route::get('/dashboard', function () {
+            if (!auth()->user()->isSuperAdmin()) {
+                abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
+            }
+
+            return view('admin.dashboard');
+        })->name('dashboard');
+
+        // Dashboard Admin
+        Route::get('/dashboard-admin', function () {
+            if (!auth()->user()->isAdmin()) {
+                abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
+            }
+
+            return view('admin.dashboard-admin');
+        })->name('dashboard-admin');
+
+        // ==========================================
+        // // MANAJEMEN LAYANAN
+        // // ==========================================
+
+Route::resource('/layanan', ServiceController::class)
+    ->except(['show'])
+    ->names('services');
+
+        // ==========================================
+        // PROFIL PERUSAHAAN
+        // ==========================================
+
+        Route::get('/profil-perusahaan', [CompanyProfileController::class, 'edit'])
+            ->name('company-profile.edit');
+
+        Route::put('/profil-perusahaan', [CompanyProfileController::class, 'update'])
+            ->name('company-profile.update');
+
+            // Manajemen Portofolio
+Route::resource('/portofolio', PortfolioController::class)
+    ->except(['show'])
+    ->names('portfolios')
+    ->parameters(['portofolio' => 'portfolio']);
+
+    // Manajemen Klien / Unit Bisnis
+Route::resource('/unit-bisnis', BusinessUnitController::class)
+    ->except(['show'])
+    ->names('business-units')
+    ->parameters(['unit-bisnis' => 'businessUnit']);
+
+    // Manajemen Testimoni
+Route::resource('/testimoni', TestimonialController::class)
+    ->except(['show'])
+    ->names('testimonials')
+    ->parameters(['testimoni' => 'testimonial']);
+
+    // ==========================================
+// MANAJEMEN PESAN MASUK
+// ==========================================
+
+Route::get('/pesan-masuk', [ContactMessageController::class, 'index'])
+    ->name('contact-messages.index');
+
+Route::get('/pesan-masuk/{contactMessage}', [ContactMessageController::class, 'show'])
+    ->name('contact-messages.show');
+
+Route::patch('/pesan-masuk/{contactMessage}/status', [ContactMessageController::class, 'updateStatus'])
+    ->name('contact-messages.update-status');
+
+Route::delete('/pesan-masuk/{contactMessage}', [ContactMessageController::class, 'destroy'])
+    ->name('contact-messages.destroy');
+
+    // ==========================================
+// MANAJEMEN PERMINTAAN LAYANAN
+// ==========================================
+
+Route::get('/permintaan-layanan', [ServiceRequestController::class, 'index'])
+    ->name('service-requests.index');
+
+Route::post('/permintaan-layanan/{contactMessage}', [ServiceRequestController::class, 'store'])
+    ->name('service-requests.store');
+
+Route::get('/permintaan-layanan/{serviceRequest}', [ServiceRequestController::class, 'show'])
+    ->name('service-requests.show');
+
+Route::put('/permintaan-layanan/{serviceRequest}', [ServiceRequestController::class, 'update'])
+    ->name('service-requests.update');
+
+Route::delete('/permintaan-layanan/{serviceRequest}', [ServiceRequestController::class, 'destroy'])
+    ->name('service-requests.destroy');
+
+    // ==========================================
+// PENGATURAN ADMIN
+// ==========================================
+
+Route::get('/pengaturan', [SettingController::class, 'index'])
+    ->name('settings.index');
+
+Route::put('/pengaturan/profil', [SettingController::class, 'updateProfile'])
+    ->name('settings.update-profile');
+
+Route::put('/pengaturan/password', [SettingController::class, 'updatePassword'])
+    ->name('settings.update-password');
+
+Route::put('/pengaturan/notifikasi', [SettingController::class, 'updateNotifications'])
+    ->name('settings.update-notifications');
+
+    // Notifikasi Admin
+Route::get('/notifikasi', [AdminNotificationController::class, 'index'])
+    ->name('notifications.index');
+
+Route::get('/notifikasi/{notification}/baca', [AdminNotificationController::class, 'read'])
+    ->name('notifications.read');
+
+Route::patch('/notifikasi/baca-semua', [AdminNotificationController::class, 'readAll'])
+    ->name('notifications.read-all');
+
+        // ==========================================
+        // // MANAJEMEN ADMIN
+        // // ==========================================
+
+Route::get('/manajemen-admin', [AdminManagementController::class, 'index'])
+    ->name('admin.index');
+
+Route::get('/manajemen-admin/tambah', [AdminManagementController::class, 'create'])
+    ->name('admin.create');
+
+Route::post('/manajemen-admin', [AdminManagementController::class, 'store'])
+    ->name('admin.store');
+
+    // Edit Admin
+Route::get('/manajemen-admin/{id}/edit', [AdminManagementController::class, 'edit'])
+    ->name('admin.edit');
+
+Route::put('/manajemen-admin/{id}', [AdminManagementController::class, 'update'])
+    ->name('admin.update');
+
+    // Menghapus akun admin
+Route::delete('/manajemen-admin/{id}', [AdminManagementController::class, 'destroy'])
+    ->name('admin.destroy');
+
+        // Proses logout
+        Route::post('/logout', [AuthController::class, 'logout'])
+            ->name('logout');
+
+    });
+
 });

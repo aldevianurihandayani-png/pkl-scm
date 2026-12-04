@@ -1,0 +1,3711 @@
+/* =========================================
+   SCM ADMIN - LOGIN PAGE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-page {
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(151, 67, 232, 0.10), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(93, 66, 190, 0.10), transparent 30%),
+        #f7f5fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+/* KARTU LOGIN */
+
+.login-page .login-container {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 42px 46px 35px;
+    border: 1px solid #eee8f5;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(48, 25, 75, 0.09);
+}
+
+/* LOGO DAN IDENTITAS */
+
+.login-page .login-brand {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.login-page .brand-logo {
+    display: block;
+    width: 112px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+.login-page .login-brand h1 {
+    color: #302044;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.login-page .login-brand p {
+    color: #92889f;
+    font-size: 11px;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+}
+
+/* JUDUL LOGIN */
+
+.login-page .login-heading {
+    margin-bottom: 27px;
+}
+
+.login-page .login-heading h2 {
+    color: #302044;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.login-page .login-heading p {
+    color: #898096;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FORM */
+
+.login-page .form-group {
+    margin-bottom: 21px;
+}
+
+.login-page .form-group label {
+    display: block;
+    color: #40334f;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.login-page .form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    background: #ffffff;
+    border: 1px solid #e5deed;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #352044;
+    transition: all 0.25s ease;
+}
+
+.login-page .form-group input:hover {
+    border-color: #c9b2e8;
+}
+
+.login-page .form-group input:focus {
+    border-color: #8538d5;
+    box-shadow: 0 0 0 4px rgba(133, 56, 213, 0.09);
+}
+
+/* WARNA AUTOFILL BROWSER */
+
+.login-page .form-group input:-webkit-autofill,
+.login-page .form-group input:-webkit-autofill:hover,
+.login-page .form-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #352044;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* PASSWORD */
+
+.login-page .password-wrapper {
+    position: relative;
+}
+
+.login-page .password-wrapper input {
+    padding-right: 85px;
+}
+
+.login-page .toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8538d5;
+    cursor: pointer;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+/* PESAN ERROR */
+
+.login-page .error-message {
+    color: #dc3545;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.login-page .login-alert {
+    background: #fff4f4;
+    border: 1px solid #f5d5d5;
+    color: #c62828;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* TOMBOL LOGIN */
+
+.login-page .login-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #9638e8, #702bd0);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(112, 43, 208, 0.18);
+    transition: all 0.25s ease;
+}
+
+.login-page .login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(112, 43, 208, 0.27);
+}
+
+.login-page .login-button:active {
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+.login-page .login-footer {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 19px;
+    border-top: 1px solid #f0ebf5;
+    color: #a39aac;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 20px 15px;
+    }
+
+    .login-page .login-container {
+        padding: 35px 25px 28px;
+        border-radius: 17px;
+    }
+
+    .login-page .login-brand h1 {
+        font-size: 18px;
+    }
+
+    .login-page .login-heading h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   SCM ADMIN - DASHBOARD
+========================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: #f7f5fa;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f5fa;
+}
+
+.admin-sidebar {
+    width: 255px;
+    background: #251438;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 30px;
+}
+
+.sidebar-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9b2ff0, #6d2bd4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.sidebar-brand h2 {
+    font-size: 14px;
+}
+
+.sidebar-brand p {
+    font-size: 10px;
+    color: #bba9ce;
+    margin-top: 4px;
+}
+
+.sidebar-label {
+    color: #a997ba;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 20px 10px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+.sidebar-menu a {
+    color: #ded3e9;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu a svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.sidebar-menu a:hover svg,
+.sidebar-menu a.active svg {
+    opacity: 1;
+}
+
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #7040a3;
+    color: white;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-header {
+    height: 76px;
+    background: white;
+    border-bottom: 1px solid #eee8f3;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-header h1 {
+    color: #352044;
+    font-size: 18px;
+}
+
+.dashboard-header p {
+    font-size: 11px;
+    color: #9990a4;
+    margin-top: 5px;
+}
+
+.admin-profile {
+    text-align: right;
+}
+
+.admin-profile strong {
+    display: block;
+    color: #352044;
+    font-size: 12px;
+}
+
+.admin-profile span {
+    color: #8b8495;
+    font-size: 10px;
+}
+
+.dashboard-content {
+    padding: 32px;
+}
+
+.welcome-section h2 {
+    font-size: 22px;
+    color: #352044;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #898097;
+    font-size: 12px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #eee8f3;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.summary-card span {
+    color: #8b8495;
+    font-size: 11px;
+}
+
+.summary-card h3 {
+    color: #352044;
+    font-size: 27px;
+    margin-top: 13px;
+}
+
+.summary-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #f1e7ff;
+    color: #8236d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.dashboard-panel {
+    background: white;
+    border: 1px solid #eee8f3;
+    border-radius: 14px;
+    padding: 23px;
+}
+
+.dashboard-panel h3 {
+    color: #352044;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.dashboard-panel p {
+    color: #9990a4;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.quick-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.quick-menu a {
+    text-decoration: none;
+    color: #7040a3;
+    background: #f8f3ff;
+    border: 1px solid #eee3ff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.logout-button {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #fca5a5;
+    text-align: left;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logout-button:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ffffff;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.logout-button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-sidebar {
+        width: 190px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 23px;
+    }
+}
+
+/* =========================================
+   SCM - LOGO
+========================================= */
+
+.brand-logo {
+    width: 85px;
+    height: auto;
+    background: transparent;
+    margin: 0 auto 18px;
+    border-radius: 0;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.sidebar-logo {
+    width: 85px;
+    height: auto;
+    background: transparent;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+.sidebar-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   SCM ADMIN - MANAJEMEN ADMIN
+========================================= */
+
+.admin-management-page {
+    min-height: 100vh;
+    background: #f7f5fa;
+    font-family: 'Montserrat', sans-serif;
+    color: #352044;
+}
+
+.admin-management-main {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 45px;
+}
+
+.management-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.management-eyebrow {
+    display: block;
+    color: #8b55c5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.management-header h1 {
+    color: #352044;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.management-header p,
+.management-card-heading p {
+    color: #92899e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.management-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 21px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #9638e8, #702bd0);
+    color: #fff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.management-primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(112, 43, 208, .2);
+}
+
+.management-card,
+.management-form-card {
+    background: #fff;
+    border: 1px solid #eee8f3;
+    border-radius: 16px;
+    padding: 27px;
+    box-shadow: 0 5px 20px rgba(48, 25, 75, .025);
+}
+
+.management-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.management-card-heading h2 {
+    color: #352044;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.admin-total {
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #f3eaff;
+    color: #7836bd;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.management-table th {
+    padding: 15px 16px;
+    background: #faf8fc;
+    color: #71647e;
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid #eee8f3;
+}
+
+.management-table td {
+    padding: 17px 16px;
+    color: #766d80;
+    font-size: 12px;
+    border-bottom: 1px solid #f0edf3;
+}
+
+.management-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.management-table tbody tr:hover {
+    background: #fcfaff;
+}
+
+.management-table .admin-name {
+    color: #352044;
+    font-weight: 700;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f1e7ff;
+    color: #7836bd;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.empty-table {
+    text-align: center;
+    padding: 35px !important;
+    color: #9990a4 !important;
+}
+
+.management-alert {
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.success-alert {
+    background: #ecfdf3;
+    border: 1px solid #c8f0d6;
+    color: #187344;
+}
+
+.management-form-card {
+    max-width: 720px;
+}
+
+.management-form-group {
+    margin-bottom: 22px;
+}
+
+.management-form-group label {
+    display: block;
+    color: #40334f;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.management-form-group input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #e5deed;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #352044;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.management-form-group input::placeholder {
+    color: #b1a8bc;
+}
+
+.management-form-group input:focus {
+    border-color: #8538d5;
+    box-shadow: 0 0 0 4px rgba(133, 56, 213, .09);
+}
+
+.management-error {
+    display: block;
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 11px;
+}
+
+.management-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.management-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 21px;
+    border: 1px solid #e9e3ef;
+    border-radius: 9px;
+    background: #f7f5fa;
+    color: #62566e;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.management-secondary-button:hover {
+    background: #eee8f5;
+}
+
+
+/* TOMBOL KEMBALI KE DASHBOARD */
+
+.management-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+    padding: 12px 20px;
+    border: 1px solid #e5d8f5;
+    border-radius: 10px;
+    background: #f5efff;
+    color: #7836bd;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.management-back-link:hover {
+    background: #7836bd;
+    border-color: #7836bd;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(120, 54, 189, 0.18);
+}
+
+/* RESPONSIVE MANAJEMEN ADMIN */
+
+@media (max-width: 700px) {
+    .admin-management-main {
+        padding: 25px 18px;
+    }
+
+    .management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management-header h1 {
+        font-size: 23px;
+    }
+
+    .management-card,
+    .management-form-card {
+        padding: 19px;
+    }
+
+    .management-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-management-main {
+        padding: 22px 14px;
+    }
+
+    .management-primary-button {
+        width: 100%;
+    }
+
+    .management-form-actions {
+        flex-direction: column;
+    }
+
+    .management-form-actions a,
+    .management-form-actions button {
+        width: 100%;
+    }
+}
+
+/* TOMBOL EDIT ADMIN */
+
+.management-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #eee8ff;
+    color: #7651c8;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.management-edit-button:hover {
+    background: #7651c8;
+    color: #ffffff;
+}
+
+
+/* Tombol Edit dan Hapus Admin */
+.management-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.management-action-buttons form {
+    margin: 0;
+}
+
+.management-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #ffe8e8;
+    color: #d64545;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.management-delete-button:hover {
+    background: #d64545;
+    color: #ffffff;
+}
+
+
+/* NOTIFIKASI BERHASIL */
+.success-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ecfdf3;
+    border: 1px solid #c8f0d6;
+    color: #187344;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 12px;
+    animation: alertSlideIn 0.3s ease;
+}
+
+.alert-content {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #c8f0d6;
+    color: #187344;
+    font-weight: 800;
+}
+
+.alert-close {
+    border: none;
+    background: transparent;
+    color: #187344;
+    font-size: 21px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.alert-close:hover {
+    color: #0b4d2c;
+}
+
+@keyframes alertSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   KONSISTENSI FONT DASHBOARD ADMIN SCM
+========================================= */
+
+.dashboard-page {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+    font-family: inherit;
+}
+
+
+
+/* =========================================
+   HALAMAN KELOLA LAYANAN
+========================================= */
+
+.management-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.management-heading,
+.management-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.management-heading h2,
+.management-table-heading h3 {
+    margin: 0 0 7px;
+    color: #252238;
+}
+
+.management-heading p,
+.management-table-heading p {
+    margin: 0;
+    color: #858196;
+    font-size: 13px;
+}
+
+.management-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #7651c8;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.management-primary-button:hover {
+    background: #6240ad;
+    color: #fff;
+}
+
+/* RINGKASAN */
+.management-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.management-summary-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+}
+
+.management-summary-card span {
+    display: block;
+    margin-bottom: 10px;
+    color: #858196;
+    font-size: 13px;
+}
+
+.management-summary-card strong {
+    color: #302747;
+    font-size: 27px;
+}
+
+/* KARTU TABEL */
+.management-table-card {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+}
+
+.management-table-heading {
+    margin-bottom: 20px;
+}
+
+.management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.management-table th {
+    padding: 14px 12px;
+    background: #f8f6fc;
+    color: #706b80;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.management-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #f0edf5;
+    color: #514d60;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.management-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NAMA LAYANAN */
+.service-name-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 190px;
+}
+
+.service-name-cell strong {
+    color: #302747;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.service-name-cell span {
+    max-width: 250px;
+    color: #918c9e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* TIPE TAMPILAN */
+.service-display-type {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #f1edfa;
+    color: #7651c8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* STATUS */
+.management-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-active {
+    background: #e8f7ef;
+    color: #278653;
+}
+
+.status-inactive {
+    background: #f1f0f3;
+    color: #85818d;
+}
+
+/* TOMBOL AKSI */
+.management-action-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.management-action-group form {
+    margin: 0;
+}
+
+.management-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #fff0f0;
+    color: #d34b4b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.management-delete-button:hover {
+    background: #ffe1e1;
+}
+
+.management-empty {
+    padding: 35px !important;
+    color: #918c9e !important;
+    text-align: center;
+}
+
+/* =========================================
+   KHUSUS HALAMAN MANAJEMEN LAYANAN
+========================================= */
+
+/* Kartu statistik lebih rapat */
+.service-management-page .service-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0;
+}
+
+.service-management-page .service-summary .management-summary-card {
+    min-width: 0;
+    width: 100%;
+    padding: 20px 22px;
+    box-sizing: border-box;
+}
+
+/* Tabel dengan lebar kolom terkontrol */
+.service-management-page .service-management-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Isi tabel */
+.service-management-page .service-management-table th,
+.service-management-page .service-management-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+}
+
+/* Nama dan deskripsi layanan */
+.service-management-page .service-name-cell {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.service-management-page .service-name-cell strong {
+    display: block;
+    color: #302747;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.service-management-page .service-name-cell .service-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: none;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #918c9e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Label tipe tampilan */
+.service-management-page .service-display-type {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #f1eafe;
+    color: #7041c5;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+/* Status */
+.service-management-page .management-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Tombol aksi */
+.service-management-page .management-action-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.service-management-page .management-action-group form {
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .service-management-page .service-summary {
+        max-width: 100%;
+    }
+
+    .service-management-page .service-management-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 768px) {
+    .management-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management-table-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .service-management-page .service-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .service-management-page .service-summary .management-summary-card {
+        padding: 16px 18px;
+    }
+}
+
+
+/* ========================================
+   FORM TAMBAH DAN EDIT LAYANAN
+======================================== */
+
+.management-form-card {
+    background: #ffffff;
+    border: 1px solid #e8e8ef;
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.form-section {
+    padding-bottom: 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #eeeeF2;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h3 {
+    color: #29243d;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.form-section>p {
+    color: #85818f;
+    font-size: 13px;
+    margin: 0 0 22px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #393447;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group label span {
+    color: #dc5454;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dedce5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #302b40;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #7962b5;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #96919f;
+    font-size: 11px;
+}
+
+.form-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e9e7ef;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.form-checkbox-item input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: #7962b5;
+}
+
+.form-checkbox-item span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-checkbox-item strong {
+    color: #393447;
+    font-size: 13px;
+}
+
+.form-checkbox-item small {
+    color: #85818f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.form-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid #eeeeF2;
+}
+
+.management-secondary-button,
+.management-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.management-secondary-button,
+.management-cancel-button {
+    color: #5e566e;
+    background: #f1eff5;
+    border: 1px solid #e5e1eb;
+}
+
+.form-action .management-primary-button {
+    border: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-alert-error {
+    padding: 15px 18px;
+    margin-top: 20px;
+    background: #fff1f1;
+    border: 1px solid #f3cccc;
+    border-radius: 9px;
+    color: #a33d3d;
+    font-size: 12px;
+}
+
+.form-alert-error ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+    .management-form-card {
+        padding: 18px;
+    }
+
+    .management-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .form-action {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .form-action a,
+    .form-action button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Notifikasi berhasil */
+.form-alert-success {
+    padding: 15px 18px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    background: #edf8f1;
+    border: 1px solid #c8e8d2;
+    border-radius: 9px;
+    color: #287746;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   PERBAIKAN TOMBOL & FORM UNIT BISNIS
+========================================= */
+
+/* Tombol utama */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: #6D28D9;
+    color: #ffffff !important;
+    border: 1px solid #6D28D9;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+    background: #5B21B6;
+    border-color: #5B21B6;
+    transform: translateY(-2px);
+}
+
+/* Tombol sekunder */
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    background: #ffffff;
+    color: #6D28D9 !important;
+    border: 1px solid #6D28D9;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+    background: #F3E8FF;
+    transform: translateY(-2px);
+}
+
+/* Jarak tombol pada form */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+/* Input checkbox */
+.form-group input[type="checkbox"] {
+    display: inline-block !important;
+    width: 18px !important;
+    height: 18px;
+    margin: 0 9px 0 0;
+    accent-color: #6D28D9;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Label checkbox */
+.form-group label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Tombol pilih file */
+.form-group input[type="file"] {
+    cursor: pointer;
+}
+
+/* Tombol tambah di halaman manajemen */
+.management-heading .btn-primary {
+    white-space: nowrap;
+}
+
+/* Pesan validasi */
+.text-danger {
+    display: block;
+    margin-top: 6px;
+    color: #DC2626;
+    font-size: 12px;
+}
+
+
+/* Tombol aksi tabel */
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.table-actions form {
+    margin: 0;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-edit {
+    background: #F3E8FF;
+    color: #6D28D9 !important;
+    border: 1px solid #DDD6FE;
+}
+
+.btn-edit:hover {
+    background: #6D28D9;
+    color: #FFFFFF !important;
+}
+
+.btn-delete {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+.btn-delete:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   TESTIMONIAL FORM - SCM ADMIN
+========================================= */
+
+.testimonial-form-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .04);
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section h3 {
+    color: #6d28d9;
+    font-size: 15px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group small {
+    color: #888;
+    font-size: 11px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.checkbox-group input {
+    width: auto;
+}
+
+.required {
+    color: #dc2626;
+}
+
+.current-image {
+    margin-top: 10px;
+}
+
+.current-image img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.current-avatar img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-form-card {
+        padding: 18px;
+    }
+}
+
+/* ==============================
+   PESAN MASUK
+============================== */
+
+.management-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.management-summary h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1c0533;
+}
+
+.message-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #f1e8ff;
+    color: #6d28d9;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   PERMINTAAN LAYANAN
+========================================= */
+
+.management-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.management-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(39, 30, 139, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.management-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(39, 30, 139, 0.09);
+}
+
+.management-stat-card span {
+    color: #77718a;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.management-stat-card strong {
+    color: #271e8b;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.management-table-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(39, 30, 139, 0.04);
+}
+
+.management-table-header {
+    padding: 22px 22px 16px;
+}
+
+.management-table-header h3 {
+    margin: 0 0 7px;
+    color: #271e3f;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.management-table-header p {
+    margin: 0;
+    color: #858092;
+    font-size: 13px;
+}
+
+.management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.management-table thead th {
+    padding: 15px 18px;
+    background: #f7f4fc;
+    color: #655b7d;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.management-table tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0edf5;
+    color: #514b60;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.management-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.management-table tbody tr:hover {
+    background: #fbf9ff;
+}
+
+.management-table .empty-state {
+    padding: 28px 18px;
+    color: #8b8499;
+    text-align: center;
+    white-space: normal;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-menunggu {
+    background: #fff4d8;
+    color: #a66b00;
+}
+
+.status-disetujui {
+    background: #e8f1ff;
+    color: #2862b8;
+}
+
+.status-berjalan {
+    background: #f0e8ff;
+    color: #7136bd;
+}
+
+.status-selesai {
+    background: #e4f8ed;
+    color: #21834b;
+}
+
+.status-ditolak {
+    background: #ffebeb;
+    color: #c43d3d;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .management-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .management-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .management-stat-card {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   ADMIN SETTINGS - PROFESSIONAL DASHBOARD
+========================================== */
+
+.settings-card {
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #eeeaf4;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(35, 20, 65, 0.04);
+}
+
+.settings-card .management-table-header {
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.settings-card .management-table-header h3 {
+    margin: 0 0 7px;
+    color: #29243a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.settings-card .management-table-header p {
+    margin: 0;
+    color: #858092;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.settings-card form {
+    max-width: 680px;
+}
+
+.settings-card .form-group {
+    margin-bottom: 20px;
+}
+
+.settings-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #383247;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-card .form-group input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #ded9e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #302b3d;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.settings-card .form-group input:hover {
+    border-color: #b9a2dc;
+}
+
+.settings-card .form-group input:focus {
+    border-color: #6d28d9;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.10);
+}
+
+.settings-card .form-group input::placeholder {
+    color: #aaa5b5;
+}
+
+/* BUTTON */
+
+.settings-card button.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid #6d28d9;
+    border-radius: 8px;
+    background: #6d28d9;
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.2s ease;
+}
+
+.settings-card button.btn-edit:hover {
+    border-color: #5720b3;
+    background: #5720b3;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.18);
+}
+
+/* DISPLAY & NOTIFICATION OPTIONS */
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.settings-option:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.settings-option strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #302b3d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-option p {
+    margin: 0;
+    color: #858092;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* TOGGLE SWITCH */
+
+.settings-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.settings-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.settings-switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #d9d5e0;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.settings-switch-slider::before {
+    position: absolute;
+    content: "";
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease;
+}
+
+.settings-switch input:checked+.settings-switch-slider {
+    background: #6d28d9;
+}
+
+.settings-switch input:checked+.settings-switch-slider::before {
+    transform: translateX(20px);
+}
+
+.settings-switch input:focus-visible+.settings-switch-slider {
+    outline: 3px solid rgba(109, 40, 217, 0.18);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .settings-card {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .settings-card form {
+        max-width: 100%;
+    }
+
+    .settings-option {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-card {
+        padding: 16px;
+    }
+
+    .settings-card .management-table-header h3 {
+        font-size: 15px;
+    }
+
+    .settings-option p {
+        max-width: 230px;
+    }
+
+    .settings-card button.btn-edit {
+        width: 100%;
+    }
+}
+
+/* Pesan validasi form pengaturan */
+.form-error {
+    display: block;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   PROFIL PERUSAHAAN - LAYOUT
+========================================= */
+
+.company-profile-page {
+    width: 100%;
+    max-width: none;
+}
+
+.company-profile-page .management-form-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.company-profile-page .management-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.company-profile-page .form-section {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eee8f3;
+    border-radius: 12px;
+}
+
+.company-profile-page .form-action {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .company-profile-page .management-form-card form {
+        grid-template-columns: 1fr;
+    }
+
+    .company-profile-page .form-action {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================
+   PROFIL PERUSAHAAN - ITEM REPEATER
+========================================= */
+
+/* Mengatur bagian Core Values, Keunggulan, dan Alur Kerja */
+.company-profile-page .company-repeater-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+/* Judul dan deskripsi bagian memenuhi lebar */
+.company-profile-page .company-repeater-section h3,
+.company-profile-page .company-repeater-section>p {
+    grid-column: 1 / -1;
+}
+
+/* Setiap item menjadi kartu kecil */
+.company-profile-page .company-repeater-section .form-group {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    background: #faf8fd;
+    border: 1px solid #eee8f3;
+    border-radius: 10px;
+}
+
+/* Jarak label */
+.company-profile-page .company-repeater-section .form-group label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+/* Jarak input dan textarea */
+.company-profile-page .company-repeater-section .form-group input,
+.company-profile-page .company-repeater-section .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+/* Hilangkan jarak bawah pada elemen terakhir */
+.company-profile-page .company-repeater-section .form-group textarea:last-child {
+    margin-bottom: 0;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 768px) {
+    .company-profile-page .company-repeater-section {
+        grid-template-columns: 1fr;
+    }
+
+    .company-profile-page .company-repeater-section h3,
+    .company-profile-page .company-repeater-section>p {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================
+   FORM TAMBAH LAYANAN - LAYOUT
+========================================= */
+
+.service-form-page {
+    width: 100%;
+    max-width: none;
+    gap: 22px;
+}
+
+/* Header dan tombol kembali */
+.service-form-page .management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.service-form-page .service-back-button {
+    flex-shrink: 0;
+    min-height: 42px;
+    box-sizing: border-box;
+}
+
+/* Kartu form menggunakan lebar dashboard */
+.service-form-page .service-form-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 28px;
+    margin-top: 0;
+}
+
+/* Susunan utama form */
+.service-form-page .service-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 24px;
+}
+
+/* Pengaturan setiap bagian */
+.service-form-page .service-form-section {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid #eee8f3;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+/* Bagian yang menggunakan lebar penuh */
+.service-form-page .service-info-section,
+.service-form-page .service-media-section,
+.service-form-page .service-form-action {
+    grid-column: 1 / -1;
+}
+
+/* Judul setiap bagian */
+.service-form-page .service-section-heading {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eeeaf5;
+}
+
+.service-form-page .service-section-heading h3 {
+    margin: 0 0 7px;
+    color: #29243d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.service-form-page .service-section-heading p {
+    margin: 0;
+    color: #85818f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Informasi layanan */
+.service-form-page .service-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+.service-form-page .service-info-grid .form-group {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.service-form-page .service-info-grid .service-full-width {
+    grid-column: 1 / -1;
+}
+
+/* Jarak antar input */
+.service-form-page .service-form-section>.form-group {
+    margin-bottom: 0;
+}
+
+.service-form-page .service-form-section .form-group label {
+    margin-bottom: 8px;
+}
+
+.service-form-page .service-form-section .form-group input,
+.service-form-page .service-form-section .form-group textarea,
+.service-form-page .service-form-section .form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Area pratinjau gambar */
+.service-form-page .service-image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 12px;
+}
+
+/* Checkbox publikasi */
+.service-form-page .form-checkbox-group {
+    gap: 12px;
+}
+
+.service-form-page .form-checkbox-item {
+    padding: 13px 15px;
+    margin: 0;
+}
+
+/* Tombol bawah form */
+.service-form-page .service-form-action {
+    justify-content: flex-end;
+    margin: 0;
+    padding-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .service-form-page .service-form-card {
+        padding: 20px;
+    }
+
+    .service-form-page .service-form-card form {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-form-page .service-info-section,
+    .service-form-page .service-media-section,
+    .service-form-page .service-form-action {
+        grid-column: auto;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .service-form-page .management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .service-form-page .service-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-form-page .service-info-grid .service-full-width {
+        grid-column: auto;
+    }
+
+    .service-form-page .service-form-section {
+        padding: 16px;
+    }
+
+    .service-form-page .service-form-action {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .service-form-page .service-form-action a,
+    .service-form-page .service-form-action button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Tombol Kembali - Tambah Layanan */
+.service-form-page .service-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    min-height: 42px;
+    border: 1px solid #e5dcf5;
+    border-radius: 9px;
+    background: #f5f0fc;
+    color: #7041c5;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.service-form-page .service-back-button:hover {
+    background: #7651c8;
+    border-color: #7651c8;
+    color: #fff;
+}
+
+.service-form-page .service-back-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* =========================================
+   EDIT LAYANAN - PENYESUAIAN LAYOUT
+========================================= */
+
+.service-edit-page {
+    width: 100%;
+    max-width: none;
+    gap: 22px;
+}
+
+.service-edit-page .management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.service-edit-page .service-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    min-height: 42px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border: 1px solid #e5dcf5;
+    border-radius: 9px;
+    background: #f5f0fc;
+    color: #7041c5;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.service-edit-page .service-back-button:hover {
+    background: #7651c8;
+    border-color: #7651c8;
+    color: #fff;
+}
+
+.service-edit-page .service-back-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.service-edit-page .service-form-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 28px;
+    margin-top: 0;
+}
+
+.service-edit-page .service-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 24px;
+}
+
+.service-edit-page .service-form-section {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid #eee8f3;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.service-edit-page .service-info-section,
+.service-edit-page .service-form-action {
+    grid-column: 1 / -1;
+}
+
+.service-edit-page .service-section-heading {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eeeaf5;
+}
+
+.service-edit-page .service-section-heading h3 {
+    margin: 0 0 7px;
+    color: #302344;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.service-edit-page .service-section-heading p {
+    margin: 0;
+    color: #8b8495;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.service-edit-page .service-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+.service-edit-page .service-info-grid .form-group {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.service-edit-page .service-info-grid .service-full-width {
+    grid-column: 1 / -1;
+}
+
+.service-edit-page .service-form-section>.form-group {
+    margin-bottom: 18px;
+}
+
+.service-edit-page .service-form-section>.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.service-edit-page .service-form-section .form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.service-edit-page .service-form-section .form-group input,
+.service-edit-page .service-form-section .form-group textarea,
+.service-edit-page .service-form-section .form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.service-edit-page .form-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.service-edit-page .form-checkbox-item {
+    margin: 0;
+    padding: 13px 15px;
+    border: 1px solid #eee8f3;
+    border-radius: 9px;
+    background: #faf8fd;
+    transition: all 0.2s ease;
+}
+
+.service-edit-page .form-checkbox-item:hover {
+    border-color: #c9b5ec;
+    background: #f7f2ff;
+}
+
+.service-edit-page .service-form-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid #eee8f3;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .service-edit-page .service-form-card {
+        padding: 20px;
+    }
+
+    .service-edit-page .service-form-card form {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+
+    .service-edit-page .service-info-section,
+    .service-edit-page .service-form-action {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .service-edit-page .management-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .service-edit-page .service-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-edit-page .service-info-grid .service-full-width {
+        grid-column: auto;
+    }
+
+    .service-edit-page .service-form-section {
+        padding: 16px;
+    }
+
+    .service-edit-page .service-form-action {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .service-edit-page .service-form-action a,
+    .service-edit-page .service-form-action button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   KELOLA PORTOFOLIO - PERAPIAN LAYOUT
+========================================= */
+
+.portfolio-management-page {
+    width: 100%;
+    max-width: none;
+    gap: 24px;
+}
+
+/* HEADING */
+.portfolio-management-page .management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.portfolio-management-page .management-heading>div {
+    min-width: 0;
+}
+
+.portfolio-management-page .management-heading p {
+    line-height: 1.7;
+}
+
+/* KARTU RINGKASAN */
+.portfolio-management-page .portfolio-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.portfolio-management-page .portfolio-summary .management-summary-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 108px;
+    box-sizing: border-box;
+    padding: 22px;
+    margin: 0;
+    border: 1px solid #eee8f3;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.portfolio-management-page .portfolio-summary .management-summary-card span {
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.portfolio-management-page .portfolio-summary .management-summary-card strong {
+    display: block;
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+/* KARTU TABEL */
+.portfolio-management-page .portfolio-table-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin-top: 0;
+}
+
+.portfolio-management-page .management-table-heading {
+    padding: 24px 24px 18px;
+}
+
+.portfolio-management-page .management-table-heading h3 {
+    margin-bottom: 7px;
+}
+
+.portfolio-management-page .management-table-heading p {
+    line-height: 1.6;
+}
+
+/* WRAPPER TABEL */
+.portfolio-management-page .portfolio-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 24px 24px;
+    box-sizing: border-box;
+}
+
+/* TABEL */
+.portfolio-management-page .portfolio-management-table {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.portfolio-management-page .portfolio-management-table th,
+.portfolio-management-page .portfolio-management-table td {
+    padding: 15px 12px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* LEBAR KOLOM */
+.portfolio-management-page .portfolio-management-table th:nth-child(1),
+.portfolio-management-page .portfolio-management-table td:nth-child(1) {
+    width: 5%;
+}
+
+.portfolio-management-page .portfolio-management-table th:nth-child(2),
+.portfolio-management-page .portfolio-management-table td:nth-child(2) {
+    width: 11%;
+}
+
+.portfolio-management-page .portfolio-management-table th:nth-child(3),
+.portfolio-management-page .portfolio-management-table td:nth-child(3) {
+    width: 34%;
+}
+
+.portfolio-management-page .portfolio-management-table th:nth-child(4),
+.portfolio-management-page .portfolio-management-table td:nth-child(4) {
+    width: 20%;
+}
+
+.portfolio-management-page .portfolio-management-table th:nth-child(5),
+.portfolio-management-page .portfolio-management-table td:nth-child(5) {
+    width: 12%;
+}
+
+.portfolio-management-page .portfolio-management-table th:nth-child(6),
+.portfolio-management-page .portfolio-management-table td:nth-child(6) {
+    width: 18%;
+}
+
+/* GAMBAR PORTOFOLIO */
+.portfolio-management-page .portfolio-table-image {
+    display: block;
+    width: 82px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee8f3;
+}
+
+.portfolio-management-page .portfolio-no-image {
+    color: #999;
+}
+
+/* NAMA DAN DESKRIPSI PROYEK */
+.portfolio-management-page .portfolio-name-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+}
+
+.portfolio-management-page .portfolio-name-cell strong {
+    display: block;
+    max-width: 100%;
+    color: #302344;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-management-page .portfolio-name-cell span {
+    display: -webkit-box;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.6;
+    font-size: 11px;
+    color: #8b8495;
+}
+
+/* KATEGORI */
+.portfolio-management-page .service-display-type {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* TOMBOL AKSI */
+.portfolio-management-page .portfolio-action-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portfolio-management-page .portfolio-action-group form {
+    margin: 0;
+}
+
+.portfolio-management-page .portfolio-action-group a,
+.portfolio-management-page .portfolio-action-group button {
+    min-width: 58px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .portfolio-management-page .portfolio-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-management-page .portfolio-summary .management-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-management-page .management-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .portfolio-management-page .portfolio-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .portfolio-management-page .portfolio-summary .management-summary-card:last-child {
+        grid-column: auto;
+    }
+
+    .portfolio-management-page .portfolio-table-wrapper {
+        padding: 0 14px 16px;
+    }
+
+    .portfolio-management-page .management-table-heading {
+        padding: 20px 16px 15px;
+    }
+}
+
+
+/* =========================================
+   MANAJEMEN UNIT BISNIS - PERAPIAN
+========================================= */
+
+.business-units-page {
+    width: 100%;
+    max-width: none;
+    gap: 24px;
+}
+
+/* HEADING */
+.business-units-page .management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.business-units-page .management-heading>div {
+    min-width: 0;
+}
+
+/* KARTU RINGKASAN */
+.business-units-page .business-units-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.business-units-page .business-units-summary .management-summary-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 108px;
+    box-sizing: border-box;
+    padding: 22px;
+    margin: 0;
+    border: 1px solid #eee8f3;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.business-units-page .business-units-summary .management-summary-card span {
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.business-units-page .business-units-summary .management-summary-card strong {
+    display: block;
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+/* KARTU TABEL */
+.business-units-page .business-units-table-card {
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.business-units-page .management-table-heading {
+    padding: 24px 24px 18px;
+}
+
+.business-units-page .management-table-heading h3 {
+    margin-bottom: 7px;
+}
+
+.business-units-page .management-table-heading p {
+    line-height: 1.6;
+}
+
+/* WRAPPER TABEL */
+.business-units-page .business-units-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 24px 24px;
+    box-sizing: border-box;
+}
+
+/* TABEL */
+.business-units-page .business-units-table {
+    width: 100%;
+    min-width: 850px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.business-units-page .business-units-table th,
+.business-units-page .business-units-table td {
+    padding: 17px 14px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.business-units-page .business-units-table th:nth-child(1),
+.business-units-page .business-units-table td:nth-child(1) {
+    width: 7%;
+}
+
+.business-units-page .business-units-table th:nth-child(2),
+.business-units-page .business-units-table td:nth-child(2) {
+    width: 17%;
+}
+
+.business-units-page .business-units-table th:nth-child(3),
+.business-units-page .business-units-table td:nth-child(3) {
+    width: 29%;
+}
+
+.business-units-page .business-units-table th:nth-child(4),
+.business-units-page .business-units-table td:nth-child(4) {
+    width: 12%;
+}
+
+.business-units-page .business-units-table th:nth-child(5),
+.business-units-page .business-units-table td:nth-child(5) {
+    width: 13%;
+}
+
+.business-units-page .business-units-table th:nth-child(6),
+.business-units-page .business-units-table td:nth-child(6) {
+    width: 22%;
+}
+
+/* LOGO */
+.business-units-page .business-unit-table-logo {
+    display: block;
+    width: 100px;
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* NAMA UNIT BISNIS */
+.business-units-page .business-unit-name {
+    display: block;
+    color: #514568;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+.business-units-page .business-units-table .status-active,
+.business-units-page .business-units-table .status-inactive {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* TOMBOL AKSI */
+.business-units-page .business-unit-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.business-units-page .business-unit-actions form {
+    margin: 0;
+}
+
+.business-units-page .business-unit-actions a,
+.business-units-page .business-unit-actions button {
+    min-width: 60px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* DATA KOSONG */
+.business-units-page .business-unit-empty {
+    text-align: center;
+    padding: 30px;
+    color: #8b8495;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .business-units-page .business-units-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .business-units-page .business-units-summary .management-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .business-units-page .management-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .business-units-page .business-units-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .business-units-page .business-units-summary .management-summary-card:last-child {
+        grid-column: auto;
+    }
+
+    .business-units-page .business-units-table-wrapper {
+        padding: 0 14px 16px;
+    }
+
+    .business-units-page .management-table-heading {
+        padding: 20px 16px 15px;
+    }
+}
+
+
+/* =========================================
+   TOMBOL KEMBALI - UNIT BISNIS
+========================================= */
+
+.business-unit-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #e5dcf5;
+    border-radius: 9px;
+    background: #f5f0fc;
+    color: #7041c5;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.business-unit-back-button:hover {
+    background: #7651c8;
+    border-color: #7651c8;
+    color: #fff;
+}
+
+.business-unit-back-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* =========================================
+   TOMBOL KEMBALI - EDIT PORTOFOLIO
+========================================= */
+
+.portfolio-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #e5dcf5;
+    border-radius: 9px;
+    background: #f5f0fc;
+    color: #7041c5;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.portfolio-back-button:hover {
+    background: #7651c8;
+    border-color: #7651c8;
+    color: #fff;
+}
+
+.portfolio-back-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* =========================================
+   HALAMAN MANAJEMEN TESTIMONI
+========================================= */
+
+.testimonials-page {
+    width: 100%;
+    max-width: none;
+    gap: 24px;
+}
+
+/* KARTU RINGKASAN */
+
+.testimonials-page .testimonials-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.testimonials-page .testimonials-summary .management-summary-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 108px;
+    box-sizing: border-box;
+    padding: 22px;
+}
+
+/* KARTU TABEL */
+
+.testimonials-table-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.testimonials-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* STRUKTUR TABEL */
+
+.testimonials-management-table {
+    width: 100%;
+    min-width: 1200px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.testimonials-management-table th,
+.testimonials-management-table td {
+    box-sizing: border-box;
+    padding: 16px 12px;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+/* UKURAN KOLOM */
+
+.testimonials-management-table .testimonial-col-number {
+    width: 55px;
+}
+
+.testimonials-management-table .testimonial-col-project {
+    width: 215px;
+}
+
+.testimonials-management-table .testimonial-col-client {
+    width: 235px;
+}
+
+.testimonials-management-table .testimonial-col-content {
+    width: 285px;
+}
+
+.testimonials-management-table .testimonial-col-rating {
+    width: 105px;
+}
+
+.testimonials-management-table .testimonial-col-status {
+    width: 105px;
+}
+
+.testimonials-management-table .testimonial-col-order {
+    width: 75px;
+}
+
+.testimonials-management-table .testimonial-col-action {
+    width: 150px;
+}
+
+/* INFORMASI PROYEK */
+
+.testimonial-project-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.testimonial-project-image,
+.testimonial-project-placeholder {
+    width: 72px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.testimonial-project-placeholder {
+    background: #f3f0fa;
+}
+
+.testimonial-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.testimonial-project-info strong {
+    color: #29213d;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.testimonial-project-info small {
+    color: #888;
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMASI KLIEN */
+
+.testimonial-client-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.testimonial-client-image,
+.testimonial-client-placeholder {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial-client-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.testimonial-client-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.testimonial-client-info strong {
+    color: #29213d;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.testimonial-client-info small {
+    color: #888;
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.testimonial-verified,
+.testimonial-unverified {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.testimonial-verified {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.testimonial-unverified {
+    background: #f3f4f6;
+    color: #666;
+}
+
+/* ISI TESTIMONI */
+
+.testimonial-content {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* RATING */
+
+.testimonial-rating {
+    display: inline-block;
+    color: #f59e0b;
+    font-size: 15px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* STATUS DAN URUTAN */
+
+.testimonials-management-table .status-active,
+.testimonials-management-table .status-inactive {
+    white-space: nowrap;
+}
+
+.testimonial-order,
+.testimonial-number {
+    text-align: center;
+}
+
+/* TOMBOL AKSI */
+
+.testimonials-management-table .table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.testimonials-management-table .table-actions form {
+    margin: 0;
+}
+
+/* DATA KOSONG */
+
+.testimonial-empty {
+    padding: 40px 20px !important;
+    text-align: center;
+}
+
+.testimonial-empty strong {
+    display: block;
+    color: #29213d;
+    font-size: 14px;
+}
+
+.testimonial-empty p {
+    margin-top: 8px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .testimonials-page .testimonials-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials-table-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonials-page .testimonials-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .testimonials-page .management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .testimonials-page .management-heading .btn-primary {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .testimonials-table-card {
+        padding: 12px;
+    }
+}
+
+/* =========================================
+   TOMBOL KEMBALI - TESTIMONI
+========================================= */
+
+.testimonial-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #e5dcf5;
+    border-radius: 9px;
+    background: #f5f0fc;
+    color: #7041c5;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.testimonial-back-button:hover {
+    background: #7651c8;
+    border-color: #7651c8;
+    color: #fff;
+}
+
+.testimonial-back-button span {
+    font-size: 17px;
+    line-height: 1;
+}
