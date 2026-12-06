@@ -27,17 +27,22 @@
             Dashboard
         </a>
 
-        <a href="{{ route('admin.company-profile.edit') }}"
-           class="{{ request()->routeIs('admin.company-profile.*') ? 'active' : '' }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M9 20V9h6v11M7 8h.01M17 8h.01M7 12h.01M17 12h.01"/>
-            </svg>
-            Profil Perusahaan
-        </a>
+        @if (auth()->user()->isSuperAdmin())
+            <a href="{{ route('admin.company-profile.edit') }}"
+               class="{{ request()->routeIs('admin.company-profile.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M9 20V9h6v11M7 8h.01M17 8h.01M7 12h.01M17 12h.01"/>
+                </svg>
+                Profil Perusahaan
+            </a>
+        @endif
 
-        <a href="{{ route('admin.services.index') }}"
-           class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
+        <a href="{{ auth()->user()->isSuperAdmin()
+        ? route('admin.services.index')
+        : route('admin.services-admin.index') }}"
+   class="{{ request()->routeIs('admin.services.*') || request()->routeIs('admin.services-admin.*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="7" width="18" height="14" rx="2"/>
                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>
@@ -45,15 +50,17 @@
             Layanan
         </a>
 
-        <a href="{{ route('admin.portfolios.index') }}"
-           class="{{ request()->routeIs('admin.portfolios.*') ? 'active' : '' }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <circle cx="8.5" cy="8.5" r="1.5"/>
-                <path d="m21 15-5-5L5 21"/>
-            </svg>
-            Manajemen Portofolio
-        </a>
+        <a href="{{ auth()->user()->isSuperAdmin()
+        ? route('admin.portfolios.index')
+        : route('admin.portfolios-admin.index') }}"
+   class="{{ request()->routeIs('admin.portfolios.*') || request()->routeIs('admin.portfolios-admin.*') ? 'active' : '' }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+    </svg>
+    Manajemen Portofolio
+</a>
 
         <a href="{{ route('admin.business-units.index') }}"
            class="{{ request()->routeIs('admin.business-units.*') ? 'active' : '' }}">
