@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\AdminNotificationController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\BusinessUnitController;
 use App\Http\Controllers\TestimonialController;
@@ -77,21 +78,26 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('dashboard');
 
         // Dashboard Admin
-        Route::get('/dashboard-admin', function () {
-            if (!auth()->user()->isAdmin()) {
-                abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
-            }
+        Route::get('/dashboard-admin', function (AdminDashboardController $controller) {
+    if (!auth()->user()->isAdmin()) {
+        abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
+    }
 
-            return view('admin.dashboard-admin');
-        })->name('dashboard-admin');
-
+    return $controller->index();
+})->name('dashboard-admin');
         // ==========================================
-        // // MANAJEMEN LAYANAN
-        // // ==========================================
+// MANAJEMEN LAYANAN
+// ==========================================
 
+// Route Layanan Super Admin
 Route::resource('/layanan', ServiceController::class)
     ->except(['show'])
     ->names('services');
+
+// Route Layanan Admin
+Route::resource('/layanan-admin', ServiceController::class)
+    ->except(['show'])
+    ->names('services-admin');
 
         // ==========================================
         // PROFIL PERUSAHAAN
@@ -103,12 +109,22 @@ Route::resource('/layanan', ServiceController::class)
         Route::put('/profil-perusahaan', [CompanyProfileController::class, 'update'])
             ->name('company-profile.update');
 
-            // Manajemen Portofolio
+            // ==========================================
+            // // MANAJEMEN PORTOFOLIO
+            // // ==========================================
+
+// Route Portofolio Super Admin
 Route::resource('/portofolio', PortfolioController::class)
     ->except(['show'])
     ->names('portfolios')
     ->parameters(['portofolio' => 'portfolio']);
 
+// Route Portofolio Admin
+Route::resource('/portofolio-admin', PortfolioController::class)
+    ->except(['show'])
+    ->names('portfolios-admin')
+    ->parameters(['portofolio-admin' => 'portfolio']);
+    
     // Manajemen Klien / Unit Bisnis
 Route::resource('/unit-bisnis', BusinessUnitController::class)
     ->except(['show'])
