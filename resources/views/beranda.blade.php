@@ -243,9 +243,65 @@
             </ul>
             <a class="text-link" href="{{ url('/') }}#kontak">explore the service</a>
           </div>
-          <div class="service-row__media" data-reveal="right" data-delay="140">
-            <img src="assets/img/layanan/brand-identity.png" alt="Ilustrasi layanan Brand Identity &amp; Design" data-asset="layanan/brand-identity.png" loading="lazy">
-          </div>
+          <div class="service-row__media brand-identity-slider"
+     data-reveal="right"
+     data-delay="140">
+
+    <div class="brand-slider-track">
+
+        <div class="brand-slide active">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-skincare.jpg') }}"
+                 alt="Contoh desain identitas brand skincare">
+        </div>
+
+        <div class="brand-slide">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-coffee.jpg') }}"
+                 alt="Contoh desain identitas brand coffee">
+        </div>
+
+        <div class="brand-slide">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-hospitality.jpg') }}"
+                 alt="Contoh desain identitas brand hospitality">
+        </div>
+
+        <div class="brand-slide">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-fashion.jpg') }}"
+                 alt="Contoh desain identitas brand fashion">
+        </div>
+
+        <div class="brand-slide">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-bakery.jpg') }}"
+                 alt="Contoh desain identitas brand bakery">
+        </div>
+
+        <div class="brand-slide">
+            <img src="{{ asset('assets/img/layanan/brand-identity/brand-wellness.jpg') }}"
+                 alt="Contoh desain identitas brand wellness">
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="brand-slider-arrow brand-slider-prev"
+            aria-label="Gambar sebelumnya">
+        &#10094;
+    </button>
+
+    <button type="button"
+            class="brand-slider-arrow brand-slider-next"
+            aria-label="Gambar berikutnya">
+        &#10095;
+    </button>
+
+    <div class="brand-slider-dots" aria-label="Navigasi gambar">
+        <button type="button" class="active" aria-label="Gambar 1"></button>
+        <button type="button" aria-label="Gambar 2"></button>
+        <button type="button" aria-label="Gambar 3"></button>
+        <button type="button" aria-label="Gambar 4"></button>
+        <button type="button" aria-label="Gambar 5"></button>
+        <button type="button" aria-label="Gambar 6"></button>
+    </div>
+</div>
         </article>
 
         <article class="service-row service-row--reverse">
@@ -260,27 +316,71 @@
             </ul>
             <a class="text-link" href="#">explore the service</a>
           </div>
-          <div class="service-row__media" data-reveal="left" data-delay="140">
-            <img src="assets/img/layanan/social-media.png" alt="Ilustrasi layanan Social Media Management" data-asset="layanan/social-media.png" loading="lazy">
-          </div>
+          
+<div class="service-row__media service-row__media--social"
+     data-reveal="left"
+     data-delay="140">
+
+    <div class="social-media-background"></div>
+
+    <img
+        src="{{ asset('assets/img/layanan/social-media/social-media-management-mockup.png') }}"
+        alt="Mockup Social Media Management SCM"
+        class="social-media-mockup"
+        loading="lazy"
+    >
+
+</div>
+
         </article>
 
-        <article class="service-row">
-          <div class="service-row__body" data-reveal="left">
-            <p class="service-row__label"><span class="service-row__no">03</span> SERVICE / LAYANAN</p>
-            <h3 class="service-row__title">Web<br>Development</h3>
-            <p class="service-row__desc">Unit kreatif di bawah naungan Shafwah Group yang berfokus pada pengelolaan strategi digital, produksi konten, dan pengembangan brand untuk berbagai kebutuhan bisnis, termasuk properti, pariwisata halal</p>
-            <ul class="pill-list" aria-label="Lingkup layanan">
-              <li>HTML &amp; CSS</li>
-              <li>JavaScript</li>
-              <li>Laravel</li>
-            </ul>
-            <a class="text-link" href="#">explore the service</a>
-          </div>
-          <div class="service-row__media" data-reveal="right" data-delay="140">
-            <img src="assets/img/layanan/web-development.png" alt="Ilustrasi layanan Web Development" data-asset="layanan/web-development.png" loading="lazy">
-          </div>
-        </article>
+        
+<article class="service-row">
+  <div class="service-row__body" data-reveal="left">
+    <p class="service-row__label">
+      <span class="service-row__no">03</span> SERVICE / LAYANAN
+    </p>
+
+    <h3 class="service-row__title">Web<br>Development</h3>
+
+    <p class="service-row__desc">
+      Unit kreatif di bawah naungan Shafwah Group yang berfokus pada
+      pengelolaan strategi digital, produksi konten, dan pengembangan
+      brand untuk berbagai kebutuhan bisnis, termasuk properti,
+      pariwisata halal.
+    </p>
+
+    <ul class="pill-list" aria-label="Lingkup layanan">
+      <li>HTML &amp; CSS</li>
+      <li>JavaScript</li>
+      <li>Laravel</li>
+    </ul>
+
+    <a class="text-link" href="#">explore the service</a>
+  </div>
+
+  <div class="service-row__media service-row__media--web"
+       data-reveal="right"
+       data-delay="140">
+
+    <div class="web-preview-window">
+  <div class="web-preview-scroll">
+    <img
+      src="{{ asset('assets/img/layanan/web-development/web-development-landing-page.jpg') }}"
+      alt="Preview desain landing page website"
+      loading="lazy"
+    >
+
+    <img
+      src="{{ asset('assets/img/layanan/web-development/web-development-landing-page.jpg') }}"
+      alt=""
+      aria-hidden="true"
+    >
+  </div>
+</div>
+
+  </div>
+</article>
       </div>
     </section>
 
