@@ -17,60 +17,14 @@
 
 <div class="dashboard-layout">
 
-    <aside class="admin-sidebar">
-
-        <div class="sidebar-brand">
-            <div class="sidebar-logo">
-    <img src="{{ asset('assets/img/logo-scm-studio-light.png') }}" alt="Logo SCM">
-</div>
-            <div>
-                <h2>SCM Admin</h2>
-                <p>Management Panel</p>
-            </div>
-        </div>
-
-        <p class="sidebar-label">Menu Utama</p>
-
-        <nav class="sidebar-menu">
-            <a href="{{ route('admin.dashboard') }}" class="active">▦ Dashboard</a>
-            <a href="#">▣ Profil Perusahaan</a>
-            <a href="#">✦ Layanan</a>
-            <a href="#">▧ Portofolio</a>
-            <a href="#">♧ Klien / Unit Bisnis</a>
-            <a href="#">☆ Testimoni</a>
-        </nav>
-
-        <p class="sidebar-label">Komunikasi</p>
-
-        <nav class="sidebar-menu">
-            <a href="#">✉ Pesan Masuk</a>
-            <a href="#">▤ Permintaan Layanan</a>
-        </nav>
-
-        <form action="{{ route('admin.logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout-button">
-                ↪ Keluar
-            </button>
-        </form>
-
-    </aside>
+    @include('admin.partials.sidebar')
 
     <main class="dashboard-main">
 
-        <header class="dashboard-header">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Shafwah Creative Marketing</p>
-            </div>
-
-            <div class="admin-profile">
-                <strong>{{ auth()->user()->name }}</strong>
-                <span>
-                    {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}
-                </span>
-            </div>
-        </header>
+        @include('admin.partials.navbar', [
+    'pageTitle' => 'Dashboard',
+    'pageDescription' => 'Shafwah Creative Marketing'
+])
 
         <section class="dashboard-content">
 
@@ -81,31 +35,72 @@
 
             <div class="summary-grid">
 
-                <div class="summary-card">
-                    <div class="summary-icon">✉</div>
-                    <span>Total Pesan Masuk</span>
-                    <h3>0</h3>
-                </div>
+    {{-- Total Pesan Masuk --}}
+    <div class="summary-card">
+        <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+            </svg>
+        </div>
+        <span>Total Pesan Masuk</span>
+        <h3>{{ $totalPesanMasuk }}</h3>
+    </div>
 
-                <div class="summary-card">
-                    <div class="summary-icon">▤</div>
-                    <span>Permintaan Layanan</span>
-                    <h3>0</h3>
-                </div>
+    {{-- Permintaan Layanan --}}
+    <div class="summary-card">
+        <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6h13"/>
+                <path d="M8 12h13"/>
+                <path d="M8 18h13"/>
+                <path d="M3 6h.01"/>
+                <path d="M3 12h.01"/>
+                <path d="M3 18h.01"/>
+            </svg>
+        </div>
+        <span>Permintaan Layanan</span>
+        <h3>{{ $totalPermintaanLayanan }}</h3>
+    </div>
 
-                <div class="summary-card">
-                    <div class="summary-icon">▧</div>
-                    <span>Total Portofolio</span>
-                    <h3>0</h3>
-                </div>
+    {{-- Total Portofolio --}}
+    <div class="summary-card">
+        <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="8.5" cy="9" r="1.5"/>
+                <path d="m21 15-5-5L5 20"/>
+            </svg>
+        </div>
+        <span>Total Portofolio</span>
+        <h3>{{ $totalPortofolio }}</h3>
+    </div>
 
-                <div class="summary-card">
-                    <div class="summary-icon">✦</div>
-                    <span>Total Layanan</span>
-                    <h3>0</h3>
-                </div>
+    {{-- Total Layanan --}}
+    <div class="summary-card">
+        <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3"/>
+                <path d="M12 18v3"/>
+                <path d="M3 12h3"/>
+                <path d="M18 12h3"/>
+                <circle cx="12" cy="12" r="7"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+        </div>
+        <span>Total Layanan</span>
+        <h3>{{ $totalLayanan }}</h3>
+    </div>
 
-            </div>
+</div>
 
             <div class="dashboard-panels">
 
@@ -117,11 +112,32 @@
                     </p>
 
                     <div class="quick-menu">
-                        <a href="#">Kelola Layanan</a>
-                        <a href="#">Kelola Portofolio</a>
-                        <a href="#">Lihat Pesan Masuk</a>
-                        <a href="#">Kelola Klien</a>
-                    </div>
+
+    {{-- Kelola Layanan --}}
+    <a href="{{ auth()->user()->isSuperAdmin()
+        ? route('admin.services.index')
+        : route('admin.services-admin.index') }}">
+        Kelola Layanan
+    </a>
+
+    {{-- Kelola Portofolio --}}
+    <a href="{{ auth()->user()->isSuperAdmin()
+        ? route('admin.portfolios.index')
+        : route('admin.portfolios-admin.index') }}">
+        Kelola Portofolio
+    </a>
+
+    {{-- Pesan Masuk --}}
+    <a href="{{ route('admin.contact-messages.index') }}">
+        Lihat Pesan Masuk
+    </a>
+
+    {{-- Klien / Unit Bisnis --}}
+    <a href="{{ route('admin.business-units.index') }}">
+        Kelola Klien
+    </a>
+
+</div>
                 </div>
 
                 <div class="dashboard-panel">
