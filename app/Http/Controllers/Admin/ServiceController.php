@@ -11,39 +11,64 @@ use Illuminate\Support\Facades\File;
 
 class ServiceController extends Controller
 {
-    // Menampilkan daftar layanan
-    public function index()
+    /**
+     * Menentukan folder view berdasarkan role pengguna.
+     */
+    private function getViewPrefix()
+    {
+        return auth()->user()->isSuperAdmin()
+            ? 'admin.services'
+            : 'admin.services-admin';
+    }
+
+    /**
+     * Menentukan nama route berdasarkan role pengguna.
+     */
+    private function getRoutePrefix()
+    {
+        return auth()->user()->isSuperAdmin()
+            ? 'admin.services'
+            : 'admin.services-admin';
+    }
+
+    /**
+     * Memeriksa hak akses Admin dan Super Admin.
+     */
+    private function checkAccess()
     {
         abort_unless(
             auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
             403
         );
+    }
+
+    // Menampilkan daftar layanan
+    public function index()
+    {
+        $this->checkAccess();
 
         $services = Service::with('media')
             ->orderBy('sort_order', 'asc')
             ->get();
 
-        return view('admin.services.index', compact('services'));
+        return view(
+            $this->getViewPrefix() . '.index',
+            compact('services')
+        );
     }
 
     // Menampilkan formulir tambah layanan
     public function create()
     {
-        abort_unless(
-            auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
-            403
-        );
+        $this->checkAccess();
 
-        return view('admin.services.create');
+        return view($this->getViewPrefix() . '.create');
     }
 
     // Menyimpan layanan baru beserta gambar
     public function store(Request $request)
     {
-        abort_unless(
-            auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
-            403
-        );
+        $this->checkAccess();
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -94,30 +119,27 @@ class ServiceController extends Controller
         $this->saveImages($request, $service);
 
         return redirect()
-            ->route('admin.services.index')
+            ->route($this->getRoutePrefix() . '.index')
             ->with('success', 'Layanan berhasil ditambahkan.');
     }
 
     // Menampilkan formulir edit layanan
     public function edit($id)
     {
-        abort_unless(
-            auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
-            403
-        );
+        $this->checkAccess();
 
         $service = Service::with('media')->findOrFail($id);
 
-        return view('admin.services.edit', compact('service'));
+        return view(
+            $this->getViewPrefix() . '.edit',
+            compact('service')
+        );
     }
 
     // Memperbarui layanan dan menambahkan gambar baru
     public function update(Request $request, $id)
     {
-        abort_unless(
-            auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
-            403
-        );
+        $this->checkAccess();
 
         $service = Service::findOrFail($id);
 
@@ -178,7 +200,7 @@ class ServiceController extends Controller
         $this->saveImages($request, $service);
 
         return redirect()
-            ->route('admin.services.index')
+            ->route($this->getRoutePrefix() . '.index')
             ->with('success', 'Layanan berhasil diperbarui.');
     }
 
@@ -218,10 +240,7 @@ class ServiceController extends Controller
     // Menghapus layanan beserta file gambarnya
     public function destroy($id)
     {
-        abort_unless(
-            auth()->user()->isAdmin() || auth()->user()->isSuperAdmin(),
-            403
-        );
+        $this->checkAccess();
 
         $service = Service::with('media')->findOrFail($id);
 
@@ -239,7 +258,7 @@ class ServiceController extends Controller
         $service->delete();
 
         return redirect()
-            ->route('admin.services.index')
+            ->route($this->getRoutePrefix() . '.index')
             ->with('success', 'Layanan berhasil dihapus.');
     }
 }
