@@ -796,3 +796,171 @@
 
 })();
 
+
+/* =========================================
+   BRAND IDENTITY IMAGE SLIDER
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const sliders = document.querySelectorAll(".brand-identity-slider");
+
+  sliders.forEach(function (slider) {
+    const track = slider.querySelector(".brand-slider-track");
+    const slides = slider.querySelectorAll(".brand-slide");
+    const dots = slider.querySelectorAll(".brand-slider-dots button");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    let autoSlide;
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+    let hasMoved = false;
+
+    const totalSlides = slides.length;
+    const intervalTime = 3500;
+
+    // Perbarui posisi gambar dan indikator
+    function updateSlider() {
+      track.style.transform =
+        `translate3d(-${currentIndex * 100}%, 0, 0)`;
+
+      dots.forEach(function (dot, index) {
+        dot.classList.toggle(
+          "active",
+          index === currentIndex
+        );
+
+        dot.setAttribute(
+          "aria-current",
+          index === currentIndex ? "true" : "false"
+        );
+      });
+    }
+
+    function goToSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+
+    // Jalankan otomatis
+    function startAutoSlide() {
+      stopAutoSlide();
+
+      autoSlide = setInterval(function () {
+        if (!isDragging) {
+          nextSlide();
+        }
+      }, intervalTime);
+    }
+
+    // Hentikan otomatis sementara
+    function stopAutoSlide() {
+      clearInterval(autoSlide);
+    }
+
+    // Klik indikator titik
+    dots.forEach(function (dot, index) {
+      dot.addEventListener("click", function () {
+        goToSlide(index);
+        startAutoSlide();
+      });
+    });
+
+    // Hentikan ketika kursor berada di gambar
+    slider.addEventListener("mouseenter", stopAutoSlide);
+
+    slider.addEventListener("mouseleave", function () {
+      if (!isDragging) {
+        startAutoSlide();
+      }
+    });
+
+    // Mulai menggeser
+    slider.addEventListener("pointerdown", function (event) {
+      if (
+        event.target.closest(".brand-slider-dots") ||
+        event.target.closest(".brand-slider-arrow")
+      ) {
+        return;
+      }
+
+      startX = event.clientX;
+      currentX = startX;
+      isDragging = true;
+      hasMoved = false;
+
+      stopAutoSlide();
+
+      slider.classList.add("is-dragging");
+      track.style.transition = "none";
+
+      slider.setPointerCapture(event.pointerId);
+    });
+
+    // Gerakan mouse atau sentuhan
+    slider.addEventListener("pointermove", function (event) {
+      if (!isDragging) return;
+
+      currentX = event.clientX;
+
+      const distance = currentX - startX;
+
+      if (Math.abs(distance) > 5) {
+        hasMoved = true;
+      }
+
+      const percentage =
+        (distance / slider.offsetWidth) * 100;
+
+      track.style.transform =
+        `translate3d(calc(-${currentIndex * 100}% + ${percentage}%), 0, 0)`;
+    });
+
+    // Selesaikan geseran
+    function finishDragging() {
+      if (!isDragging) return;
+
+      const distance = currentX - startX;
+      const threshold = slider.offsetWidth * 0.12;
+
+      isDragging = false;
+      slider.classList.remove("is-dragging");
+
+      // Kembalikan animasi smooth
+      track.style.transition = "";
+
+      if (distance < -threshold) {
+        goToSlide(currentIndex + 1);
+      } else if (distance > threshold) {
+        goToSlide(currentIndex - 1);
+      } else {
+        updateSlider();
+      }
+
+      if (!slider.matches(":hover")) {
+        startAutoSlide();
+      }
+    }
+
+    slider.addEventListener("pointerup", finishDragging);
+    slider.addEventListener("pointercancel", finishDragging);
+
+    slider.addEventListener("lostpointercapture", function () {
+      if (isDragging) {
+        finishDragging();
+      }
+    });
+
+    // Posisi awal
+    updateSlider();
+    startAutoSlide();
+  });
+});
+
+
