@@ -1253,13 +1253,13 @@
    KHUSUS HALAMAN MANAJEMEN LAYANAN
 ========================================= */
 
-/* Kartu statistik lebih rapat */
+/* Kartu statistik */
 .service-management-page .service-summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     width: 100%;
-    max-width: 900px;
+    max-width: none;
     margin: 0;
 }
 
