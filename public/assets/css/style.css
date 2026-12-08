@@ -4500,45 +4500,87 @@ body.dark-mode .pf-empty {
   display: none !important;
 }
 
-/* Indikator titik */
+
+/* =========================================
+   INDIKATOR TITIK SLIDER
+========================================= */
+
 .brand-slider-dots {
   position: absolute;
   left: 50%;
   bottom: 20px;
   z-index: 5;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
+
   padding: 9px 12px;
   border-radius: 30px;
   background: rgba(40, 20, 50, .38);
   backdrop-filter: blur(8px);
+
   transform: translateX(-50%);
+
+  /* Dukungan drag indikator */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+/* Area setiap titik dibuat tetap */
 .brand-slider-dots button {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 12px;
+  flex: 0 0 24px;
+
   padding: 0;
   border: none;
+  background: transparent;
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+/* Bentuk titik */
+.brand-slider-dots button::before {
+  content: "";
+  display: block;
+
+  width: 8px;
+  height: 8px;
+
   border-radius: 20px;
   background: rgba(255, 255, 255, .65);
-  cursor: pointer;
+
   transition:
-    width .4s ease,
-    background .4s ease,
-    transform .4s ease;
+    width .3s ease,
+    background .3s ease;
 }
 
-.brand-slider-dots button:hover {
-  transform: scale(1.2);
-}
-
-.brand-slider-dots button.active {
+/* Titik aktif */
+.brand-slider-dots button.active::before {
   width: 24px;
-  background: #fff;
+  background: #ffffff;
+}
+
+/* Hover tidak mengubah posisi atau ukuran */
+.brand-slider-dots button:hover::before {
+  background: #ffffff;
+}
+
+/* Tablet dan Mobile */
+@media (max-width: 600px) {
+  .brand-slider-dots {
+    bottom: 13px;
+    gap: 3px;
+    padding: 8px 10px;
+  }
 }
 
 /* Tablet */
@@ -4573,10 +4615,68 @@ body.dark-mode .pf-empty {
   }
 }
 
+/* =========================================
+   FIX POSISI PAGINATION BRAND IDENTITY
+========================================= */
 
+/* Posisi pagination harus selalu tetap di tengah */
+.brand-identity-slider .brand-slider-dots {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 20px !important;
 
+  transform: translateX(-50%) !important;
 
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
 
+  width: max-content;
+  margin: 0 !important;
+}
+
+/* Ukuran dan posisi tombol tidak boleh berubah */
+.brand-identity-slider .brand-slider-dots button {
+  position: relative !important;
+
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 12px !important;
+
+  flex: 0 0 24px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+  translate: none !important;
+}
+
+/* Hover tidak boleh menggeser atau membesarkan tombol */
+.brand-identity-slider .brand-slider-dots button:hover {
+  transform: none !important;
+  translate: none !important;
+}
+
+/* Bentuk indikator tetap stabil */
+.brand-identity-slider .brand-slider-dots button::before {
+  transform: none !important;
+}
+
+/* Titik aktif tetap memanjang tanpa menggeser pagination */
+.brand-identity-slider .brand-slider-dots button.active::before {
+  width: 24px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .brand-identity-slider .brand-slider-dots {
+    bottom: 13px !important;
+  }
+}
 
 /* =========================================
    SOCIAL MEDIA MANAGEMENT VISUAL
