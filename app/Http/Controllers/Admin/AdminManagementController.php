@@ -9,22 +9,26 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminManagementController extends Controller
 {
-    // Menampilkan daftar admin
+    // Menampilkan daftar admin dan pendaftaran yang menunggu persetujuan
     public function index()
     {
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
         $admins = User::where('role', 'admin')
+            ->where('status', 'approved')
             ->latest()
             ->get();
 
-        return view('admin.admin.index', compact('admins'));
+        $pendingAdmins = User::where('status', 'pending')
+            ->latest()
+            ->get();
+
+        return view('admin.admin.index', compact('admins', 'pendingAdmins'));
     }
 
     // Menampilkan formulir tambah admin
     public function create()
     {
-        // TAMBAHKAN BARIS INI
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
         return view('admin.admin.create');
@@ -33,7 +37,6 @@ class AdminManagementController extends Controller
     // Menyimpan admin baru
     public function store(Request $request)
     {
-        // TAMBAHKAN BARIS INI
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
         $request->validate([
@@ -47,6 +50,7 @@ class AdminManagementController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => 'admin',
+            'status' => 'approved',
             'email_verified_at' => now(),
         ]);
 
@@ -55,12 +59,52 @@ class AdminManagementController extends Controller
             ->with('success', 'Admin berhasil ditambahkan.');
     }
 
+    // Menyetujui pendaftaran dan menentukan role akun
+    public function approve(Request $request, $id)
+    {
+        abort_unless(auth()->user()->isSuperAdmin(), 403);
+
+        $request->validate([
+            'role' => ['required', 'in:admin,super_admin'],
+        ]);
+
+        $user = User::where('status', 'pending')->findOrFail($id);
+
+        $user->update([
+            'role' => $request->role,
+            'status' => 'approved',
+            'email_verified_at' => now(),
+        ]);
+
+        return redirect()
+            ->route('admin.admin.index')
+            ->with('success', 'Pendaftaran akun berhasil disetujui.');
+    }
+
+    // Menolak pendaftaran akun
+    public function reject($id)
+    {
+        abort_unless(auth()->user()->isSuperAdmin(), 403);
+
+        $user = User::where('status', 'pending')->findOrFail($id);
+
+        $user->update([
+            'status' => 'rejected',
+        ]);
+
+        return redirect()
+            ->route('admin.admin.index')
+            ->with('success', 'Pendaftaran akun berhasil ditolak.');
+    }
+
     // Menampilkan halaman edit admin
     public function edit($id)
     {
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
-        $admin = User::where('role', 'admin')->findOrFail($id);
+        $admin = User::where('role', 'admin')
+            ->where('status', 'approved')
+            ->findOrFail($id);
 
         return view('admin.admin.edit', compact('admin'));
     }
@@ -70,7 +114,9 @@ class AdminManagementController extends Controller
     {
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
-        $admin = User::where('role', 'admin')->findOrFail($id);
+        $admin = User::where('role', 'admin')
+            ->where('status', 'approved')
+            ->findOrFail($id);
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -102,8 +148,9 @@ class AdminManagementController extends Controller
     {
         abort_unless(auth()->user()->isSuperAdmin(), 403);
 
-        // Memastikan hanya akun dengan role admin yang bisa dihapus
-        $admin = User::where('role', 'admin')->findOrFail($id);
+        $admin = User::where('role', 'admin')
+            ->where('status', 'approved')
+            ->findOrFail($id);
 
         $admin->delete();
 
