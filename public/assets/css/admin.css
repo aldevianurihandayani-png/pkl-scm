@@ -3709,3 +3709,242 @@
     font-size: 17px;
     line-height: 1;
 }
+
+
+/* =========================================
+   REGISTER PAGE
+========================================= */
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #f5f6fa;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.register-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-brand h2 {
+    color: #6d28d9;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.register-brand p {
+    margin-top: 8px;
+    color: #777;
+    font-size: 13px;
+}
+
+.register-heading {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.register-heading h2 {
+    color: #29213b;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.register-heading p {
+    margin-top: 8px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.register-page .form-group {
+    margin-bottom: 18px;
+}
+
+.register-page .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #393044;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.register-page .form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ded8e8;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.register-page .form-group input:focus {
+    border-color: #6d28d9;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+}
+
+.register-page .error-message {
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 11px;
+}
+
+.register-alert {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.register-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: #6d28d9;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #5520ae;
+    transform: translateY(-2px);
+}
+
+.register-notice {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f3effc;
+    color: #5b398c;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.register-footer {
+    margin-top: 23px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+.register-footer a {
+    color: #6d28d9;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .register-container {
+        padding: 30px 22px;
+    }
+}
+
+
+/* ========================================
+   PENDAFTARAN MENUNGGU PERSETUJUAN
+======================================== */
+
+.pending-registration-card .approval-role-select {
+    width: 150px;
+    min-height: 38px;
+    padding: 8px 30px 8px 12px;
+    border: 1px solid #ded6eb;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #34234d;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.pending-registration-card .approval-role-select:focus {
+    border-color: #6d28d9;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.10);
+}
+
+.pending-registration-card .approval-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.pending-registration-card .approval-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.pending-registration-card .approval-approve-button,
+.pending-registration-card .approval-reject-button {
+    min-width: 78px;
+    height: 36px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pending-registration-card .approval-approve-button {
+    background: #6d28d9;
+    color: #fff;
+}
+
+.pending-registration-card .approval-approve-button:hover {
+    background: #5b21b6;
+    transform: translateY(-1px);
+}
+
+.pending-registration-card .approval-reject-button {
+    background: #fff1f2;
+    color: #dc3545;
+    border: 1px solid #fecdd3;
+}
+
+.pending-registration-card .approval-reject-button:hover {
+    background: #dc3545;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .pending-registration-card .approval-role-select {
+        width: 130px;
+    }
+
+    .pending-registration-card .approval-actions {
+        justify-content: flex-start;
+    }
+}
