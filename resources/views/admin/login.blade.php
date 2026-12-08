@@ -16,8 +16,8 @@
 
         <div class="login-brand">
             <div class="brand-logo">
-    <img src="{{ asset('assets/img/logo-scm-studio.png') }}" alt="Logo SCM">
-</div>
+                <img src="{{ asset('assets/img/logo-scm-studio.png') }}" alt="Logo SCM">
+            </div>
             <h1>Shafwah Creative Marketing</h1>
             <p>Content Management System</p>
         </div>
@@ -85,6 +85,9 @@
         </form>
 
         <div class="login-footer">
+            Belum memiliki akun?
+            <a href="{{ route('register') }}">Daftar di sini</a>
+            <br><br>
             &copy; {{ date('Y') }} Shafwah Creative Marketing.
             <br>
             All Rights Reserved.
