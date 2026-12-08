@@ -864,13 +864,78 @@ document.addEventListener("DOMContentLoaded", function () {
       clearInterval(autoSlide);
     }
 
-    // Klik indikator titik
+
+    // Klik dan drag indikator titik
+    const dotsContainer = slider.querySelector(".brand-slider-dots");
+
+    let isDraggingDots = false;
+
+    function getNearestDot(clientX) {
+      let nearestIndex = 0;
+      let nearestDistance = Infinity;
+
+      dots.forEach(function (dot, index) {
+        const rect = dot.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const distance = Math.abs(clientX - center);
+
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+
+      return nearestIndex;
+    }
+
+    // Klik indikator
     dots.forEach(function (dot, index) {
       dot.addEventListener("click", function () {
+        if (isDraggingDots) return;
+
         goToSlide(index);
         startAutoSlide();
       });
     });
+
+    // Mulai drag indikator
+    if (dotsContainer) {
+      dotsContainer.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0 && event.pointerType === "mouse") return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        isDraggingDots = true;
+        stopAutoSlide();
+
+        dotsContainer.setPointerCapture(event.pointerId);
+
+        goToSlide(getNearestDot(event.clientX));
+      });
+
+      // Geser indikator
+      dotsContainer.addEventListener("pointermove", function (event) {
+        if (!isDraggingDots) return;
+
+        goToSlide(getNearestDot(event.clientX));
+      });
+
+      // Selesai drag indikator
+      function finishDotDragging() {
+        if (!isDraggingDots) return;
+
+        isDraggingDots = false;
+
+        if (!slider.matches(":hover")) {
+          startAutoSlide();
+        }
+      }
+
+      dotsContainer.addEventListener("pointerup", finishDotDragging);
+      dotsContainer.addEventListener("pointercancel", finishDotDragging);
+    }
+
 
     // Hentikan ketika kursor berada di gambar
     slider.addEventListener("mouseenter", stopAutoSlide);
@@ -962,5 +1027,3 @@ document.addEventListener("DOMContentLoaded", function () {
     startAutoSlide();
   });
 });
-
-
