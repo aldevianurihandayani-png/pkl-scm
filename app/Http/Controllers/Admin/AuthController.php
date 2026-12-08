@@ -23,11 +23,20 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-
             $user = Auth::user();
 
-            // Memeriksa hak akses pengguna
+            // Periksa status persetujuan akun
+            if (!$user->isApproved()) {
+                Auth::logout();
+
+                return back()->withErrors([
+                    'email' => 'Akun kamu belum disetujui atau pendaftaran ditolak.',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
+
+            // Periksa hak akses pengguna
             if (!in_array($user->role, ['admin', 'super_admin'])) {
                 Auth::logout();
 
