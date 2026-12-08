@@ -40,22 +40,122 @@
                     </a>
                 </header>
 
+                @if (session('success'))
+                    <div class="management-alert success-alert" id="successAlert">
+                        <div class="alert-content">
+                            <span class="alert-icon">✓</span>
+                            <span>{{ session('success') }}</span>
+                        </div>
+
+                        <button type="button"
+                                class="alert-close"
+                                onclick="document.getElementById('successAlert').remove()">
+                            &times;
+                        </button>
+                    </div>
+                @endif
+
                 
-@if (session('success'))
-    <div class="management-alert success-alert" id="successAlert">
-        <div class="alert-content">
-            <span class="alert-icon">✓</span>
-            <span>{{ session('success') }}</span>
+{{-- PENDAFTARAN MENUNGGU PERSETUJUAN --}}
+<section class="management-card pending-registration-card">
+
+    <div class="management-card-heading">
+        <div>
+            <h2>Pendaftaran Menunggu Persetujuan</h2>
+            <p>Periksa dan tentukan hak akses akun yang mendaftar.</p>
         </div>
 
-        <button type="button"
-                class="alert-close"
-                onclick="document.getElementById('successAlert').remove()">
-            &times;
-        </button>
+        <span class="admin-total">
+            {{ $pendingAdmins->count() }} Menunggu
+        </span>
     </div>
-@endif
 
+    <div class="management-table-wrapper">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Pendaftar</th>
+                    <th>Email</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Role yang Diberikan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse ($pendingAdmins as $pending)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+
+                        <td class="admin-name">
+                            {{ $pending->name }}
+                        </td>
+
+                        <td>{{ $pending->email }}</td>
+
+                        <td>
+                            {{ $pending->created_at->format('d-m-Y') }}
+                        </td>
+
+                        <td>
+                            <select
+                                name="role"
+                                form="approve-form-{{ $pending->id }}"
+                                class="approval-role-select"
+                                required
+                            >
+                                <option value="admin">Admin</option>
+                                <option value="super_admin">Super Admin</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <div class="management-action-buttons approval-actions">
+
+                                <form
+                                    id="approve-form-{{ $pending->id }}"
+                                    action="{{ route('admin.admin.approve', $pending->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Setujui pendaftaran {{ addslashes($pending->name) }}?')"
+                                >
+                                    @csrf
+
+                                    <button type="submit" class="approval-approve-button">
+                                        Setujui
+                                    </button>
+                                </form>
+
+                                <form
+                                    action="{{ route('admin.admin.reject', $pending->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Tolak pendaftaran {{ addslashes($pending->name) }}?')"
+                                >
+                                    @csrf
+
+                                    <button type="submit" class="approval-reject-button">
+                                        Tolak
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                @empty
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            Tidak ada pendaftaran yang menunggu persetujuan.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+                {{-- DAFTAR ADMIN YANG SUDAH DISETUJUI --}}
                 <section class="management-card">
 
                     <div class="management-card-heading">
@@ -104,13 +204,11 @@
                                         <td>
                                             <div class="management-action-buttons">
 
-                                                {{-- Tombol Edit --}}
                                                 <a href="{{ route('admin.admin.edit', $admin->id) }}"
                                                    class="management-edit-button">
                                                     Edit
                                                 </a>
 
-                                                {{-- Tombol Hapus --}}
                                                 <form action="{{ route('admin.admin.destroy', $admin->id) }}"
                                                       method="POST"
                                                       onsubmit="return confirm('Yakin ingin menghapus akun Admin {{ addslashes($admin->name) }}? Akun yang dihapus tidak dapat dikembalikan.')">
@@ -148,19 +246,21 @@
         </main>
 
     </div>
-<script>
-    setTimeout(function () {
-        const alert = document.getElementById('successAlert');
 
-        if (alert) {
-            alert.style.transition = 'opacity 0.4s ease';
-            alert.style.opacity = '0';
+    <script>
+        setTimeout(function () {
+            const alert = document.getElementById('successAlert');
 
-            setTimeout(function () {
-                alert.remove();
-            }, 400);
-        }
-    }, 4000);
-</script>
+            if (alert) {
+                alert.style.transition = 'opacity 0.4s ease';
+                alert.style.opacity = '0';
+
+                setTimeout(function () {
+                    alert.remove();
+                }, 400);
+            }
+        }, 4000);
+    </script>
+
 </body>
 </html>
