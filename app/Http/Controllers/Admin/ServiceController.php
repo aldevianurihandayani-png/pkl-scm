@@ -42,12 +42,14 @@ class ServiceController extends Controller
         );
     }
 
-    // Menampilkan daftar layanan
+    /**
+     * Menampilkan daftar layanan.
+     */
     public function index()
     {
         $this->checkAccess();
 
-        $services = Service::with('media')
+        $services = Service::with(['media', 'scopes'])
             ->orderBy('sort_order', 'asc')
             ->get();
 
@@ -57,7 +59,9 @@ class ServiceController extends Controller
         );
     }
 
-    // Menampilkan formulir tambah layanan
+    /**
+     * Menampilkan formulir tambah layanan.
+     */
     public function create()
     {
         $this->checkAccess();
@@ -65,7 +69,9 @@ class ServiceController extends Controller
         return view($this->getViewPrefix() . '.create');
     }
 
-    // Menyimpan layanan baru beserta gambar
+    /**
+     * Menyimpan layanan baru beserta gambar dan lingkup.
+     */
     public function store(Request $request)
     {
         $this->checkAccess();
@@ -77,6 +83,9 @@ class ServiceController extends Controller
             'display_type' => ['required', 'in:carousel,floating,scrolling'],
             'sort_order' => ['nullable', 'integer', 'min:1'],
 
+            'scopes' => ['nullable', 'array', 'max:30'],
+            'scopes.*.name' => ['nullable', 'string', 'max:255'],
+
             'images' => ['nullable', 'array', 'max:10'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
@@ -85,13 +94,17 @@ class ServiceController extends Controller
             'display_type.in' => 'Tipe tampilan tidak valid.',
             'sort_order.integer' => 'Urutan harus berupa angka.',
             'sort_order.min' => 'Urutan minimal adalah 1.',
+
+            'scopes.max' => 'Maksimal 30 lingkup layanan.',
+            'scopes.*.name.max' => 'Nama lingkup maksimal 255 karakter.',
+
             'images.max' => 'Maksimal unggah 10 gambar sekaligus.',
             'images.*.image' => 'File yang diunggah harus berupa gambar.',
             'images.*.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
             'images.*.max' => 'Ukuran setiap gambar maksimal 5 MB.',
         ]);
 
-        // Membuat slug unik
+        // Membuat slug unik.
         $slug = Str::slug($validated['name']);
         $originalSlug = $slug;
         $counter = 1;
@@ -101,7 +114,7 @@ class ServiceController extends Controller
             $counter++;
         }
 
-        // Menyimpan data layanan
+        // Menyimpan data layanan.
         $service = Service::create([
             'name' => $validated['name'],
             'slug' => $slug,
@@ -115,7 +128,10 @@ class ServiceController extends Controller
                 ?? ((Service::max('sort_order') ?? 0) + 1),
         ]);
 
-        // Menyimpan gambar layanan
+        // Menyimpan lingkup layanan.
+        $this->saveScopes($request, $service);
+
+        // Menyimpan gambar layanan.
         $this->saveImages($request, $service);
 
         return redirect()
@@ -123,12 +139,15 @@ class ServiceController extends Controller
             ->with('success', 'Layanan berhasil ditambahkan.');
     }
 
-    // Menampilkan formulir edit layanan
+    /**
+     * Menampilkan formulir edit layanan.
+     */
     public function edit($id)
     {
         $this->checkAccess();
 
-        $service = Service::with('media')->findOrFail($id);
+        $service = Service::with(['media', 'scopes'])
+            ->findOrFail($id);
 
         return view(
             $this->getViewPrefix() . '.edit',
@@ -136,7 +155,9 @@ class ServiceController extends Controller
         );
     }
 
-    // Memperbarui layanan dan menambahkan gambar baru
+    /**
+     * Memperbarui layanan, lingkup, dan menambahkan gambar baru.
+     */
     public function update(Request $request, $id)
     {
         $this->checkAccess();
@@ -150,6 +171,9 @@ class ServiceController extends Controller
             'display_type' => ['required', 'in:carousel,floating,scrolling'],
             'sort_order' => ['required', 'integer', 'min:1'],
 
+            'scopes' => ['nullable', 'array', 'max:30'],
+            'scopes.*.name' => ['nullable', 'string', 'max:255'],
+
             'images' => ['nullable', 'array', 'max:10'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
@@ -159,13 +183,17 @@ class ServiceController extends Controller
             'sort_order.required' => 'Urutan layanan wajib diisi.',
             'sort_order.integer' => 'Urutan harus berupa angka.',
             'sort_order.min' => 'Urutan minimal adalah 1.',
+
+            'scopes.max' => 'Maksimal 30 lingkup layanan.',
+            'scopes.*.name.max' => 'Nama lingkup maksimal 255 karakter.',
+
             'images.max' => 'Maksimal unggah 10 gambar sekaligus.',
             'images.*.image' => 'File yang diunggah harus berupa gambar.',
             'images.*.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
             'images.*.max' => 'Ukuran setiap gambar maksimal 5 MB.',
         ]);
 
-        // Membuat slug baru jika nama layanan berubah
+        // Membuat slug baru jika nama layanan berubah.
         if ($service->name !== $validated['name']) {
             $slug = Str::slug($validated['name']);
             $originalSlug = $slug;
@@ -183,7 +211,7 @@ class ServiceController extends Controller
             $service->slug = $slug;
         }
 
-        // Memperbarui data layanan
+        // Memperbarui data layanan.
         $service->update([
             'name' => $validated['name'],
             'slug' => $service->slug,
@@ -196,7 +224,10 @@ class ServiceController extends Controller
             'sort_order' => $validated['sort_order'],
         ]);
 
-        // Menambahkan gambar baru tanpa menghapus gambar lama
+        // Memperbarui lingkup jika input lingkup dikirim.
+        $this->saveScopes($request, $service);
+
+        // Menambahkan gambar baru tanpa menghapus gambar lama.
         $this->saveImages($request, $service);
 
         return redirect()
@@ -204,7 +235,37 @@ class ServiceController extends Controller
             ->with('success', 'Layanan berhasil diperbarui.');
     }
 
-    // Menyimpan beberapa gambar ke folder dan database
+    /**
+     * Menyimpan atau memperbarui lingkup layanan.
+     */
+    private function saveScopes(Request $request, Service $service)
+    {
+        // Jangan mengubah lingkup jika input tidak dikirim.
+        if (!$request->has('scopes')) {
+            return;
+        }
+
+        $scopes = collect($request->input('scopes', []))
+            ->pluck('name')
+            ->map(fn ($name) => trim((string) $name))
+            ->filter(fn ($name) => $name !== '')
+            ->values();
+
+        // Menghapus lingkup lama.
+        $service->scopes()->delete();
+
+        // Menyimpan lingkup terbaru.
+        foreach ($scopes as $index => $scopeName) {
+            $service->scopes()->create([
+                'name' => $scopeName,
+                'sort_order' => $index + 1,
+            ]);
+        }
+    }
+
+    /**
+     * Menyimpan beberapa gambar ke folder dan database.
+     */
     private function saveImages(Request $request, Service $service)
     {
         $images = $request->file('images', []);
@@ -237,14 +298,16 @@ class ServiceController extends Controller
         }
     }
 
-    // Menghapus layanan beserta file gambarnya
+    /**
+     * Menghapus layanan beserta file gambarnya.
+     */
     public function destroy($id)
     {
         $this->checkAccess();
 
         $service = Service::with('media')->findOrFail($id);
 
-        // Menghapus file gambar dari folder
+        // Menghapus file gambar dari folder.
         foreach ($service->media as $media) {
             $filePath = public_path($media->file_path);
 
@@ -253,8 +316,8 @@ class ServiceController extends Controller
             }
         }
 
-        // Menghapus data layanan
-        // Data service_media ikut terhapus melalui cascadeOnDelete()
+        // Data service_media dan service_scopes ikut terhapus
+        // melalui cascadeOnDelete().
         $service->delete();
 
         return redirect()
