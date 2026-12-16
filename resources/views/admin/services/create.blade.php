@@ -109,6 +109,78 @@
                             </div>
                         </div>
 
+                        {{-- LINGKUP LAYANAN --}}
+                        <div class="form-section service-form-section service-scope-section">
+
+                            <div class="service-section-heading">
+                                <h3>Lingkup Layanan</h3>
+                                <p>
+                                    Tambahkan daftar pekerjaan atau layanan yang termasuk
+                                    dalam kategori layanan ini.
+                                </p>
+                            </div>
+
+                            <div id="scope-container" class="service-scope-container">
+
+                                @forelse (old('scopes', []) as $index => $scope)
+                                    <div class="service-scope-item">
+                                        <div class="form-group">
+                                            <label>Lingkup {{ $index + 1 }}</label>
+                                            <input
+                                                type="text"
+                                                name="scopes[{{ $index }}][name]"
+                                                value="{{ $scope['name'] ?? '' }}"
+                                                placeholder="Contoh: Logo Design"
+                                            >
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            class="service-scope-remove"
+                                            aria-label="Hapus lingkup"
+                                            onclick="removeScope(this)"
+                                        >
+                                            &times;
+                                        </button>
+                                    </div>
+                                @empty
+                                    <div class="service-scope-item">
+                                        <div class="form-group">
+                                            <label>Lingkup 1</label>
+                                            <input
+                                                type="text"
+                                                name="scopes[0][name]"
+                                                placeholder="Contoh: Logo Design"
+                                            >
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            class="service-scope-remove"
+                                            aria-label="Hapus lingkup"
+                                            onclick="removeScope(this)"
+                                        >
+                                            &times;
+                                        </button>
+                                    </div>
+                                @endforelse
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="service-scope-add"
+                                id="add-scope-button"
+                            >
+                                + Tambah Lingkup
+                            </button>
+
+                            <small class="service-scope-note">
+                                Maksimal 30 lingkup layanan. Kosongkan jika tidak ada lingkup tambahan.
+                            </small>
+
+                        </div>
+
                         {{-- UNGGAH GAMBAR --}}
                         <div class="form-section service-form-section service-media-section">
 
@@ -140,7 +212,6 @@
 
                             <div id="image-preview-container" style="display: none;">
                                 <label>Pratinjau Gambar</label>
-
                                 <div id="image-preview" class="service-image-preview"></div>
                             </div>
 
@@ -281,8 +352,72 @@
 
 </div>
 
-{{-- JAVASCRIPT PRATINJAU GAMBAR --}}
+{{-- JAVASCRIPT LINGKUP LAYANAN DAN PRATINJAU GAMBAR --}}
 <script>
+    // Mengelola input lingkup layanan.
+    const scopeContainer = document.getElementById('scope-container');
+    const addScopeButton = document.getElementById('add-scope-button');
+
+    function updateScopeLabels() {
+        const items = scopeContainer.querySelectorAll('.service-scope-item');
+
+        items.forEach((item, index) => {
+            const label = item.querySelector('label');
+            const input = item.querySelector('input');
+
+            label.textContent = `Lingkup ${index + 1}`;
+            input.name = `scopes[${index}][name]`;
+        });
+    }
+
+    function removeScope(button) {
+        const items = scopeContainer.querySelectorAll('.service-scope-item');
+
+        if (items.length <= 1) {
+            const input = button.closest('.service-scope-item').querySelector('input');
+            input.value = '';
+            return;
+        }
+
+        button.closest('.service-scope-item').remove();
+        updateScopeLabels();
+    }
+
+    addScopeButton.addEventListener('click', function () {
+        const items = scopeContainer.querySelectorAll('.service-scope-item');
+
+        if (items.length >= 30) {
+            alert('Maksimal hanya 30 lingkup layanan.');
+            return;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'service-scope-item';
+
+        item.innerHTML = `
+            <div class="form-group">
+                <label>Lingkup ${items.length + 1}</label>
+                <input
+                    type="text"
+                    name="scopes[${items.length}][name]"
+                    placeholder="Contoh: Brand Guidelines"
+                >
+            </div>
+
+            <button
+                type="button"
+                class="service-scope-remove"
+                aria-label="Hapus lingkup"
+                onclick="removeScope(this)"
+            >
+                &times;
+            </button>
+        `;
+
+        scopeContainer.appendChild(item);
+    });
+
+    // Pratinjau gambar.
     const imageInput = document.getElementById('images');
     const previewContainer = document.getElementById('image-preview-container');
     const previewArea = document.getElementById('image-preview');
@@ -345,7 +480,6 @@
 
                 card.appendChild(image);
                 card.appendChild(filename);
-
                 previewArea.appendChild(card);
             };
 
