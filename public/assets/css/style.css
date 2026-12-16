@@ -4870,3 +4870,368 @@ body.dark-mode .pf-empty {
     animation: none;
   }
 }
+
+/* =========================================
+   HALAMAN LAYANAN - SCM
+========================================= */
+
+.services-page {
+  padding: 90px 24px 110px;
+}
+
+/* HEADER HALAMAN */
+.services-page__header {
+  max-width: 760px;
+  margin: 0 auto 85px;
+  text-align: center;
+}
+
+.services-page__header .section-label {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #6D28D9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.services-page__header h1 {
+  margin: 0 0 20px;
+  color: #17372B;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.services-page__header p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* DAFTAR LAYANAN */
+.services-page__list {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* LAYOUT SETIAP LAYANAN */
+.services-page .service-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(45px, 7vw, 100px);
+  margin-bottom: 110px;
+}
+
+.services-page .service-row:last-child {
+  margin-bottom: 0;
+}
+
+/* POSISI LAYOUT BERGANTIAN */
+.services-page .service-row__body {
+  order: 1;
+  width: 100%;
+  max-width: 490px;
+}
+
+.services-page .service-row__media {
+  order: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.services-page .service-row--reverse .service-row__body {
+  order: 2;
+}
+
+.services-page .service-row--reverse .service-row__media {
+  order: 1;
+}
+
+/* NOMOR DAN LABEL */
+.services-page .service-row__label {
+  margin-bottom: 22px;
+  color: #777;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .4px;
+}
+
+.services-page .service-row__no {
+  margin-right: 7px;
+  color: #6D28D9;
+  font-weight: 700;
+}
+
+/* JUDUL LAYANAN */
+.services-page .service-row__title {
+  margin: 0 0 22px;
+  color: #17372B;
+  font-size: clamp(29px, 3.2vw, 40px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+/* DESKRIPSI SINGKAT */
+.services-page .service-row__desc {
+  margin: 0 0 15px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* DESKRIPSI LENGKAP */
+.services-page__description {
+  margin-top: 12px;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* GAMBAR LAYANAN */
+.services-page__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f5f1fa;
+}
+
+.services-page__media img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  transition: transform .5s ease;
+}
+
+.services-page__media:hover img {
+  transform: scale(1.035);
+}
+
+/* PLACEHOLDER JIKA BELUM ADA GAMBAR */
+.services-page__image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 360px;
+  padding: 30px;
+  color: #8050C7;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  background: #f1eafa;
+}
+
+/* TOMBOL KONSULTASI */
+.services-page__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 13px 23px;
+  border-radius: 50px;
+  color: #fff;
+  background: linear-gradient(110deg, #4f6ef5, #8a3ff2);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.services-page__button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(109, 40, 217, .22);
+}
+
+/* KONDISI BELUM ADA LAYANAN */
+.services-page__empty {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.services-page__empty h2 {
+  margin-bottom: 12px;
+  color: #17372B;
+}
+
+.services-page__empty p {
+  color: #777;
+  line-height: 1.8;
+}
+
+/* DARK MODE */
+body.dark-mode .services-page__header h1,
+body.dark-mode .services-page .service-row__title,
+body.dark-mode .services-page__empty h2 {
+  color: #f2edf8;
+}
+
+body.dark-mode .services-page__header p,
+body.dark-mode .services-page .service-row__desc,
+body.dark-mode .services-page__description,
+body.dark-mode .services-page .service-row__label,
+body.dark-mode .services-page__empty p {
+  color: #c0b8ca;
+}
+
+body.dark-mode .services-page__media,
+body.dark-mode .services-page__image-placeholder {
+  background: #251b32;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+  .services-page {
+    padding: 75px 28px 90px;
+  }
+
+  .services-page__header {
+    margin-bottom: 65px;
+  }
+
+  .services-page .service-row {
+    gap: 35px;
+    margin-bottom: 80px;
+  }
+
+  .services-page__media img {
+    height: 320px;
+  }
+
+  .services-page__media {
+    min-height: 320px;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 650px) {
+  .services-page {
+    padding: 60px 22px 75px;
+  }
+
+  .services-page__header {
+    margin-bottom: 55px;
+  }
+
+  .services-page__header h1 {
+    font-size: 31px;
+  }
+
+  .services-page__header p {
+    font-size: 14px;
+  }
+
+  .services-page .service-row {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 70px;
+  }
+
+  /* Di mobile, gambar selalu di atas teks */
+  .services-page .service-row__media,
+  .services-page .service-row--reverse .service-row__media {
+    order: 1;
+  }
+
+  .services-page .service-row__body,
+  .services-page .service-row--reverse .service-row__body {
+    order: 2;
+    max-width: none;
+  }
+
+  .services-page__media {
+    min-height: 250px;
+    border-radius: 18px;
+  }
+
+  .services-page__media img {
+    height: 280px;
+    border-radius: 18px;
+  }
+
+  .services-page__image-placeholder {
+    min-height: 250px;
+  }
+
+  .services-page .service-row__title {
+    font-size: 29px;
+  }
+
+  .services-page .service-row__desc {
+    font-size: 14px;
+  }
+
+  .services-page__description {
+    font-size: 13px;
+  }
+}
+
+/* ================= SERVICE SCOPE ================= */
+
+.service-row__scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 28px;
+}
+
+.service-row__scope {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border: 1px solid rgba(109, 40, 217, 0.18);
+  border-radius: 50px;
+  background: rgba(109, 40, 217, 0.07);
+  color: #6D28D9;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: all 0.25s ease;
+}
+
+.service-row__scope:hover {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* DARK MODE */
+.dark-mode .service-row__scope {
+  background: rgba(128, 80, 199, 0.15);
+  border-color: rgba(128, 80, 199, 0.35);
+  color: #c5a5ff;
+}
+
+.dark-mode .service-row__scope:hover {
+  background: #8050C7;
+  border-color: #8050C7;
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+  .service-row__scopes {
+    gap: 8px;
+    margin: 20px 0 24px;
+  }
+
+  .service-row__scope {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
