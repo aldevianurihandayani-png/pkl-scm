@@ -34,4 +34,10 @@ class Service extends Model
         return $this->hasMany(ServiceMedia::class)
             ->orderBy('sort_order');
     }
+
+    public function scopes(): HasMany
+    {
+        return $this->hasMany(ServiceScope::class)
+            ->orderBy('sort_order');
+    }
 }
