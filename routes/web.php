@@ -1,7 +1,7 @@
-
 <?php
 
 use App\Models\CompanyProfile;
+use App\Models\Service;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\RegistrationController;
@@ -18,10 +18,12 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\ServiceRequestController;
 
 
+
 // ==========================================
 // WEBSITE PUBLIK SCM
 // ==========================================
 
+// Halaman Beranda
 Route::get('/', function () {
     $businessUnits = \App\Models\BusinessUnit::where('is_active', true)
         ->orderBy('sort_order', 'asc')
@@ -31,9 +33,45 @@ Route::get('/', function () {
         ->orderBy('sort_order', 'asc')
         ->get();
 
-    return view('beranda', compact('businessUnits', 'testimonials'));
+    // Mengambil maksimal 3 layanan unggulan untuk Beranda
+    $services = Service::with('media')
+        ->where('is_active', true)
+        ->where('is_featured', true)
+        ->orderBy('sort_order', 'asc')
+        ->take(3)
+        ->get();
+
+    // Mengambil layanan aktif yang ditampilkan di Footer
+    $footerServices = Service::where('is_active', true)
+        ->where('show_in_footer', true)
+        ->orderBy('sort_order', 'asc')
+        ->get();
+
+    return view('beranda', compact(
+        'businessUnits',
+        'testimonials',
+        'services',
+        'footerServices'
+    ));
 })->name('beranda');
 
+
+Route::get('/layanan', function () {
+    $services = Service::with(['media', 'scopes'])
+        ->where('is_active', true)
+        ->orderBy('sort_order', 'asc')
+        ->get();
+
+    $footerServices = Service::where('is_active', true)
+        ->where('show_in_footer', true)
+        ->orderBy('sort_order', 'asc')
+        ->get();
+
+    return view('layanan', compact('services', 'footerServices'));
+})->name('services.public');
+
+
+// Halaman Portofolio
 Route::get('/portofolio', function () {
     $portfolios = \App\Models\Portfolio::where('is_active', true)
         ->latest()
@@ -42,15 +80,19 @@ Route::get('/portofolio', function () {
     return view('portofolio', compact('portfolios'));
 })->name('portofolio');
 
+
+// Halaman Tentang Kami
 Route::get('/tentang-kami', function () {
     $companyProfile = CompanyProfile::first();
 
     return view('tentang', compact('companyProfile'));
 })->name('tentang');
 
+
 // Menyimpan pesan konsultasi dari halaman publik
 Route::post('/konsultasi', [ContactMessageController::class, 'store'])
     ->name('contact-messages.store');
+
 
 
 // ==========================================
